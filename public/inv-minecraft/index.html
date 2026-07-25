@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⛏️ Minecraft Party</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- MINECRAFT WORLD -->
+  <div class="mc-world" id="mc-world">
+
+    <!-- SKY -->
+    <div class="mc-sky">
+      <div class="mc-sun"></div>
+      <div class="mc-cloud c1">☁️</div>
+      <div class="mc-cloud c2">☁️</div>
+      <div class="mc-cloud c3">☁️</div>
+    </div>
+
+    <!-- GROUND -->
+    <div class="mc-ground">
+      <div class="mc-dirt"></div>
+      <div class="mc-grass"></div>
+    </div>
+
+    <!-- PLAYER -->
+    <div class="mc-player" id="mc-player">
+      <div class="mc-head">🧑</div>
+      <div class="mc-body">⛏️</div>
+    </div>
+
+    <!-- SIGN -->
+    <div class="mc-sign" id="mc-sign">
+      <div class="mc-sign-post"></div>
+      <div class="mc-sign-board">
+        <p id="mc-sign-text">¡FIESTA!</p>
+      </div>
+    </div>
+
+    <!-- CRAFTING TABLE -->
+    <div class="mc-craft" id="mc-craft">
+      <div class="mc-craft-box">📦</div>
+    </div>
+
+    <!-- CHEST -->
+    <div class="mc-chest" id="mc-chest">
+      <div class="mc-chest-box">🎁</div>
+    </div>
+
+  </div>
+
+  <!-- INVITATION CARD (overlay) -->
+  <div class="mc-overlay" id="mc-overlay">
+    <div class="mc-card">
+      <div class="mc-card-header">
+        <div class="mc-inventory">
+          <div class="mc-slot">🎂</div>
+          <div class="mc-slot">🎈</div>
+          <div class="mc-slot">🎵</div>
+        </div>
+        <h1 id="mc-name">María García</h1>
+        <p id="mc-edad">Cumple 25 años</p>
+      </div>
+
+      <div class="mc-card-body">
+        <div class="mc-crafting-grid">
+          <div class="mc-slot mc-slot-filled">
+            <span>📅</span>
+            <p id="mc-date">15 Agosto</p>
+          </div>
+          <div class="mc-slot mc-slot-filled">
+            <span>⏰</span>
+            <p id="mc-time">18:00</p>
+          </div>
+          <div class="mc-slot mc-slot-filled">
+            <span>📍</span>
+            <p id="mc-place">Salón</p>
+          </div>
+          <div class="mc-slot mc-slot-filled">
+            <span>👕</span>
+            <p id="mc-dress">Elegante</p>
+          </div>
+        </div>
+
+        <div class="mc-address" id="mc-address">Av. Libertador 1234</div>
+      </div>
+
+      <div class="mc-card-btns">
+        <a id="mc-maps" href="#" target="_blank" class="mc-btn mc-btn-green">
+          <i class="fa-solid fa-location-arrow"></i> MAPS
+        </a>
+        <a id="mc-rsvp" href="#" target="_blank" class="mc-btn mc-btn-green">
+          <i class="fa-solid fa-check"></i> RSVP
+        </a>
+        <a id="mc-share" href="#" target="_blank" class="mc-btn mc-btn-blue">
+          <i class="fa-brands fa-whatsapp"></i> SHARE
+        </a>
+      </div>
+
+      <div class="mc-dev">
+        <p>Crafted by <strong>Brayan Ayala</strong></p>
+        <div class="mc-dev-links">
+          <a id="mc-dev-wa" href="https://wa.me/59176527516" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+          <a id="mc-dev-fb" href="https://www.facebook.com/brayan.k.ayala.rgs" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

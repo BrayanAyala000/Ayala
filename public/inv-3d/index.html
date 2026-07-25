@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invitación 3D</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <!-- GLightbox -->
+  <link href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" rel="stylesheet">
+  <!-- CSS -->
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============ CURSOR 3D ============ -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- ============ SCROLL CONTAINER ============ -->
+  <div class="scroll-container" id="scroll-container">
+
+    <!-- ============ SECTION 1: PORTADA ============ -->
+    <section class="panel panel--hero" data-section="0">
+      <div class="parallax-bg" data-speed="0.5">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+      </div>
+      <div class="panel-content">
+        <div class="hero-3d" data-tilt>
+          <div class="hero-card">
+            <div class="hero-glow"></div>
+            <p class="hero-tag">Estás invitado a</p>
+            <h1 class="hero-name" id="hero-name">María García</h1>
+            <div class="hero-line"></div>
+            <p class="hero-age"><span id="hero-age">25</span> años</p>
+            <p class="hero-date" id="hero-date">15 de Agosto, 2026</p>
+          </div>
+        </div>
+        <div class="scroll-cue">
+          <div class="scroll-cue-line"></div>
+          <span>Scroll</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 2: GALERÍA 3D ============ -->
+    <section class="panel panel--gallery" data-section="1">
+      <div class="parallax-bg" data-speed="0.3">
+        <div class="shape shape-5"></div>
+        <div class="shape shape-6"></div>
+      </div>
+      <div class="panel-content">
+        <h2 class="section-title" data-reveal>Galería</h2>
+        <div class="gallery-3d" data-reveal>
+          <div class="gallery-stack" id="gallery-stack">
+            <!-- Cards generadas por JS -->
+          </div>
+          <div class="gallery-nav">
+            <button class="g3d-btn" id="gallery-prev"><i class="fa-solid fa-arrow-left"></i></button>
+            <span class="g3d-counter"><span id="g3d-current">1</span> / <span id="g3d-total">4</span></span>
+            <button class="g3d-btn" id="gallery-next"><i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 3: DETALLES 3D ============ -->
+    <section class="panel panel--details" data-section="2">
+      <div class="parallax-bg" data-speed="0.4">
+        <div class="shape shape-7"></div>
+        <div class="shape shape-8"></div>
+      </div>
+      <div class="panel-content">
+        <h2 class="section-title" data-reveal>Detalles</h2>
+        <div class="details-grid" data-reveal>
+          <div class="d3d-card" data-tilt>
+            <div class="d3d-icon">📅</div>
+            <div class="d3d-label">Fecha</div>
+            <div class="d3d-value" id="d3d-fecha">15 de Agosto</div>
+          </div>
+          <div class="d3d-card" data-tilt>
+            <div class="d3d-icon">⏰</div>
+            <div class="d3d-label">Hora</div>
+            <div class="d3d-value" id="d3d-hora">18:00</div>
+          </div>
+          <div class="d3d-card" data-tilt>
+            <div class="d3d-icon">📍</div>
+            <div class="d3d-label">Lugar</div>
+            <div class="d3d-value" id="d3d-lugar">Salón de Eventos</div>
+          </div>
+          <div class="d3d-card" data-tilt>
+            <div class="d3d-icon">👔</div>
+            <div class="d3d-label">Vestimenta</div>
+            <div class="d3d-value" id="d3d-dress">Casual</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 4: COUNTDOWN 3D ============ -->
+    <section class="panel panel--countdown" data-section="3">
+      <div class="parallax-bg" data-speed="0.2">
+        <div class="shape shape-9"></div>
+        <div class="shape shape-10"></div>
+      </div>
+      <div class="panel-content">
+        <h2 class="section-title light" data-reveal>Cuenta Regresiva</h2>
+        <div class="countdown-3d" data-reveal>
+          <div class="c3d-item" data-tilt>
+            <div class="c3d-num" id="c3d-days">00</div>
+            <div class="c3d-label">Días</div>
+          </div>
+          <div class="c3d-sep">:</div>
+          <div class="c3d-item" data-tilt>
+            <div class="c3d-num" id="c3d-hours">00</div>
+            <div class="c3d-label">Horas</div>
+          </div>
+          <div class="c3d-sep">:</div>
+          <div class="c3d-item" data-tilt>
+            <div class="c3d-num" id="c3d-minutes">00</div>
+            <div class="c3d-label">Min</div>
+          </div>
+          <div class="c3d-sep">:</div>
+          <div class="c3d-item" data-tilt>
+            <div class="c3d-num" id="c3d-seconds">00</div>
+            <div class="c3d-label">Seg</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 5: MAPA 3D ============ -->
+    <section class="panel panel--map" data-section="4">
+      <div class="parallax-bg" data-speed="0.3">
+        <div class="shape shape-11"></div>
+      </div>
+      <div class="panel-content">
+        <h2 class="section-title" data-reveal>Ubicación</h2>
+        <div class="map-3d" data-reveal data-tilt>
+          <div class="m3d-header">
+            <div class="m3d-icon">📍</div>
+            <div>
+              <div class="m3d-name" id="m3d-lugar">Salón de Eventos</div>
+              <div class="m3d-address" id="m3d-direccion">Av. Libertador 1234</div>
+            </div>
+          </div>
+          <div class="m3d-map">
+            <iframe
+              id="m3d-map-iframe"
+              src="https://maps.google.com/maps?q=-34.603724,-58.381592&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="250"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy">
+            </iframe>
+          </div>
+          <a id="m3d-btn" href="#" target="_blank" class="m3d-link">
+            Cómo llegar <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 6: RSVP + FINAL ============ -->
+    <section class="panel panel--final" data-section="5">
+      <div class="parallax-bg" data-speed="0.4">
+        <div class="shape shape-12"></div>
+        <div class="shape shape-13"></div>
+      </div>
+      <div class="panel-content">
+        <h2 class="section-title light" data-reveal>¿Vienes a la fiesta?</h2>
+        <div class="final-3d" data-reveal>
+          <div class="f3d-rsvp">
+            <a id="f3d-si" href="#" target="_blank" class="f3d-btn f3d-yes">¡Ahí estaré!</a>
+            <a id="f3d-no" href="#" target="_blank" class="f3d-btn f3d-no">No podré</a>
+          </div>
+          <div class="f3d-share">
+            <button class="f3d-share-btn" id="f3d-whatsapp"><i class="fa-brands fa-whatsapp"></i></button>
+            <button class="f3d-share-btn" id="f3d-copy" onclick="copiarLink(event)"><i class="fa-solid fa-link"></i></button>
+          </div>
+          <div class="f3d-dev">
+            <p>Hecho por <strong>Brayan Ayala</strong></p>
+            <div class="f3d-dev-links">
+              <a id="f3d-dev-wa" href="https://wa.me/59176527516" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+              <a id="f3d-dev-fb" href="https://www.facebook.com/brayan.k.ayala.rgs" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

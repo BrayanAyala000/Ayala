@@ -1,0 +1,266 @@
+/* ============ SPOTIFY ============ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #121212;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.spotify-app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #1a3a2a 0%, #121212 30%);
+  position: relative;
+  padding-bottom: 80px;
+}
+
+/* HEADER */
+.sp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+}
+
+.sp-header-left, .sp-header-right {
+  color: white;
+  font-size: 1rem;
+}
+
+.sp-header-title {
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* COVER */
+.sp-cover {
+  padding: 10px 30px 30px;
+  text-align: center;
+}
+
+.sp-cover-img {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 20px;
+  background: url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=500') center/cover;
+  border-radius: 8px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+}
+
+.sp-cover-type {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 8px;
+}
+
+.sp-cover-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 6px;
+}
+
+.sp-cover-sub {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 10px;
+}
+
+.sp-cover-meta {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+}
+
+/* ACTIONS */
+.sp-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 30px;
+}
+
+.sp-action-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.7);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.sp-action-btn:hover { color: white; }
+
+.sp-play-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #1db954;
+  color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+}
+
+.sp-play-btn:hover { transform: scale(1.05); }
+
+/* TRACKLIST */
+.sp-tracklist {
+  padding: 10px 15px;
+}
+
+.sp-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.sp-track:hover { background: rgba(255,255,255,0.1); }
+
+.sp-track-header {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.sp-track-header:hover { background: transparent; }
+
+.sp-track-num {
+  width: 20px;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+}
+
+.sp-track-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sp-track-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sp-track-artist {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+}
+
+.sp-track-dur {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+}
+
+.sp-green { color: #1db954; }
+
+/* NOW PLAYING */
+.sp-now-playing {
+  position: fixed;
+  bottom: 55px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 440px;
+  background: #2a2a3a;
+  border-radius: 8px;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  z-index: 10;
+}
+
+.sp-np-info {
+  min-width: 0;
+}
+
+.sp-np-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sp-np-sub {
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.5);
+}
+
+.sp-np-controls i {
+  color: #1db954;
+  font-size: 1rem;
+}
+
+/* DEV */
+.sp-dev {
+  text-align: center;
+  padding: 20px;
+}
+
+.sp-dev p {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 8px;
+}
+
+.sp-dev-links {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.sp-dev-links a {
+  color: rgba(255,255,255,0.3);
+  font-size: 0.9rem;
+  transition: color 0.3s;
+}
+
+.sp-dev-links a:hover { color: #1db954; }
+
+/* PROGRESS BAR */
+.sp-progress {
+  position: fixed;
+  bottom: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 440px;
+  height: 3px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 2px;
+  z-index: 10;
+}
+
+.sp-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: #1db954;
+  border-radius: 2px;
+  animation: progress 10s linear infinite;
+}
+
+@keyframes progress {
+  to { width: 100%; }
+}

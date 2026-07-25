@@ -1,0 +1,424 @@
+/* ============ SUPER MARIO ============ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Press Start 2P', cursive;
+  background: #5c94fc;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* WORLD */
+.mario-world {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* SKY */
+.mario-sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 65%;
+  background: #5c94fc;
+}
+
+.mario-cloud {
+  position: absolute;
+  font-size: 2.5rem;
+  animation: mario-cloud-move 25s linear infinite;
+}
+
+.mario-cloud.m1 { top: 10%; animation-delay: 0s; }
+.mario-cloud.m2 { top: 25%; animation-delay: -8s; font-size: 2rem; }
+.mario-cloud.m3 { top: 5%; animation-delay: -16s; font-size: 3rem; }
+
+@keyframes mario-cloud-move {
+  from { transform: translateX(100vw); }
+  to { transform: translateX(-150px); }
+}
+
+.mario-hill {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50% 50% 0 0;
+}
+
+.mario-hill.h1 {
+  left: 5%;
+  width: 200px;
+  height: 80px;
+  background: #3a8c2a;
+}
+
+.mario-hill.h2 {
+  right: 10%;
+  width: 150px;
+  height: 60px;
+  background: #4a9c3a;
+}
+
+/* GROUND */
+.mario-ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 35%;
+}
+
+.mario-bricks {
+  width: 100%;
+  height: 30px;
+  background: repeating-linear-gradient(
+    90deg,
+    #c84c09 0px,
+    #c84c09 30px,
+    #e09050 30px,
+    #e09050 32px
+  );
+  border-bottom: 4px solid #8B4513;
+}
+
+.mario-floor {
+  width: 100%;
+  height: calc(100% - 30px);
+  background: #c84c09;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 30px,
+    rgba(0,0,0,0.1) 30px,
+    rgba(0,0,0,0.1) 32px
+  );
+}
+
+/* MARIO */
+.mario-player {
+  position: absolute;
+  bottom: 35%;
+  left: 10%;
+  font-size: 2.5rem;
+  z-index: 5;
+  transition: left 0.5s, bottom 0.3s;
+}
+
+.mario-player.jumping {
+  animation: mario-jump 0.5s ease-out;
+}
+
+@keyframes mario-jump {
+  0% { bottom: 35%; }
+  50% { bottom: 55%; }
+  100% { bottom: 35%; }
+}
+
+/* QUESTION BLOCKS */
+.mario-blocks {
+  position: absolute;
+  bottom: 55%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+}
+
+.mario-qblock {
+  width: 50px;
+  height: 50px;
+  background: #FFD700;
+  border: 4px solid #B8860B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+  position: relative;
+}
+
+.mario-qblock span {
+  font-size: 1.2rem;
+  color: #8B4513;
+  font-weight: 700;
+}
+
+.mario-qblock:hover {
+  transform: translateY(-5px);
+}
+
+.mario-qblock.hit {
+  animation: block-hit 0.3s;
+}
+
+.mario-qblock.hit::after {
+  content: '🪙';
+  position: absolute;
+  top: -30px;
+  font-size: 1.5rem;
+  animation: coin-pop 0.5s forwards;
+}
+
+@keyframes block-hit {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes coin-pop {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-40px); }
+}
+
+.mario-qblock.opened {
+  background: #8B4513;
+  border-color: #654321;
+  cursor: default;
+}
+
+.mario-qblock.opened span { display: none; }
+
+/* PIPES */
+.mario-pipe {
+  position: absolute;
+  bottom: 35%;
+  width: 60px;
+  height: 70px;
+  background: #00aa00;
+  border: 4px solid #006600;
+  border-radius: 0 0 5px 5px;
+  z-index: 3;
+}
+
+.mario-pipe::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: -8px;
+  width: calc(100% + 16px);
+  height: 15px;
+  background: #00cc00;
+  border: 4px solid #006600;
+  border-radius: 5px 5px 0 0;
+}
+
+.mario-pipe.pipe-left { left: 35%; }
+.mario-pipe.pipe-right { right: 10%; }
+
+/* COINS */
+.mario-coins {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+}
+
+.mario-coin {
+  position: absolute;
+  top: 15%;
+  font-size: 1.5rem;
+  animation: coin-float 2s ease-in-out infinite;
+}
+
+@keyframes coin-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* HUD */
+.mario-hud {
+  position: fixed;
+  top: 15px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  z-index: 10;
+}
+
+.mario-score {
+  text-align: center;
+  color: white;
+  font-size: 0.5rem;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.mario-score span {
+  display: block;
+  margin-bottom: 3px;
+}
+
+/* FLAG */
+.mario-flag {
+  position: absolute;
+  bottom: 35%;
+  right: 20%;
+  z-index: 4;
+}
+
+.mario-flag-pole {
+  width: 6px;
+  height: 100px;
+  background: #888;
+  margin: 0 auto;
+}
+
+.mario-flag-banner {
+  position: absolute;
+  top: 0;
+  left: 6px;
+  font-size: 1.5rem;
+  animation: flag-wave 1s ease-in-out infinite alternate;
+}
+
+@keyframes flag-wave {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+
+/* ============ OVERLAY ============ */
+.mario-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+}
+
+.mario-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mario-card {
+  width: 90%;
+  max-width: 400px;
+  background: #5c94fc;
+  border: 6px solid #000;
+  box-shadow: 0 0 0 4px #FFD700;
+}
+
+.mario-card-header {
+  background: #000;
+  padding: 20px;
+  text-align: center;
+}
+
+.mario-card-title {
+  font-size: 0.6rem;
+  color: #FFD700;
+  margin-bottom: 10px;
+}
+
+.mario-card-item {
+  font-size: 2.5rem;
+  animation: coin-float 1s ease-in-out infinite;
+}
+
+.mario-card-body {
+  padding: 20px;
+  text-align: center;
+}
+
+.mario-card-body h1 {
+  font-size: 1rem;
+  color: white;
+  text-shadow: 2px 2px 0 #000;
+  margin-bottom: 5px;
+}
+
+.mario-card-sub {
+  font-size: 0.5rem;
+  color: #FFD700;
+  margin-bottom: 20px;
+}
+
+.mario-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mario-detail {
+  background: rgba(0,0,0,0.2);
+  padding: 12px 8px;
+  text-align: center;
+  border: 2px solid rgba(255,255,255,0.2);
+}
+
+.mario-detail span {
+  font-size: 1.2rem;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.mario-detail p {
+  font-size: 0.4rem;
+  color: white;
+}
+
+/* BUTTONS */
+.mario-card-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 20px 20px;
+}
+
+.mario-btn {
+  flex: 1;
+  min-width: 80px;
+  padding: 10px;
+  text-align: center;
+  text-decoration: none;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.45rem;
+  border: 3px solid #000;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: white;
+}
+
+.mario-btn:hover { transform: scale(1.05); }
+
+.mario-btn-green { background: #00aa00; }
+.mario-btn-red { background: #cc0000; }
+
+/* DEV */
+.mario-card-dev {
+  background: #000;
+  padding: 12px;
+  text-align: center;
+}
+
+.mario-card-dev p {
+  font-size: 0.35rem;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+.mario-dev-links {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.mario-dev-links a {
+  color: #888;
+  font-size: 0.8rem;
+  transition: color 0.3s;
+}
+
+.mario-dev-links a:hover { color: #FFD700; }

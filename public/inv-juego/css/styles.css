@@ -1,0 +1,422 @@
+/* ============ GAME INVITATION ============ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #0a0a1a;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+.game-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* SCANLINES */
+.game-scanlines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.1) 2px,
+    rgba(0,0,0,0.1) 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* SCREENS */
+.game-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s, visibility 0.5s;
+}
+
+.game-screen.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ============ START SCREEN ============ */
+.game-start-content {
+  text-align: center;
+  color: white;
+}
+
+.game-logo {
+  margin-bottom: 30px;
+}
+
+.game-logo-icon {
+  font-size: 4rem;
+  margin-bottom: 10px;
+  animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.game-logo-text {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.5rem;
+  color: #00ff88;
+  text-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88;
+  margin-bottom: 8px;
+}
+
+.game-logo-sub {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.6rem;
+  color: #ffcc00;
+  letter-spacing: 3px;
+}
+
+.game-start-info {
+  margin-bottom: 40px;
+}
+
+.game-start-info p:first-child {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2rem;
+  color: white;
+  margin-bottom: 5px;
+}
+
+.game-start-age {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.8rem;
+  color: #00ccff;
+}
+
+.game-start-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 40px;
+  background: linear-gradient(135deg, #00ff88, #00cc66);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.9rem;
+  color: #0a0a1a;
+  animation: pulse 1.5s ease-in-out infinite;
+  transition: transform 0.3s;
+}
+
+.game-start-btn:hover {
+  transform: scale(1.05);
+}
+
+.game-start-btn .game-start-sub {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(0,255,136,0.5); }
+  50% { box-shadow: 0 0 30px rgba(0,255,136,0.8); }
+}
+
+.game-credits {
+  margin-top: 40px;
+}
+
+.game-credits p {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.3);
+}
+
+/* ============ LEVELS ============ */
+.game-level {
+  text-align: center;
+  color: white;
+  padding: 20px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.game-level-tag {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.7rem;
+  color: #ffcc00;
+  margin-bottom: 15px;
+  letter-spacing: 3px;
+}
+
+.game-level h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.6rem;
+  margin-bottom: 30px;
+  color: white;
+}
+
+/* OPTIONS */
+.game-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.game-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 20px;
+  background: rgba(255,255,255,0.08);
+  border: 2px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  color: white;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.game-option:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(255,255,255,0.3);
+  transform: scale(1.02);
+}
+
+.game-option.correct {
+  background: rgba(0,255,136,0.2);
+  border-color: #00ff88;
+  animation: correctFlash 0.5s;
+}
+
+.game-option.wrong {
+  background: rgba(255,50,50,0.2);
+  border-color: #ff3232;
+  animation: shake 0.5s;
+}
+
+@keyframes correctFlash {
+  0%, 100% { background: rgba(0,255,136,0.2); }
+  50% { background: rgba(0,255,136,0.4); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+/* FEEDBACK */
+.game-feedback {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.7rem;
+  margin-top: 20px;
+  min-height: 20px;
+}
+
+/* MEMORY */
+.game-memory-code {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  animation: glow 1s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px rgba(0,255,136,0.5); }
+  to { text-shadow: 0 0 30px rgba(0,255,136,1); }
+}
+
+.game-memory-timer {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 2rem;
+  color: #ffcc00;
+  margin-bottom: 20px;
+}
+
+/* ============ WIN SCREEN ============ */
+.game-win-content {
+  text-align: center;
+  color: white;
+  padding: 20px;
+  max-width: 420px;
+  width: 100%;
+}
+
+.game-win-badge h1 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.2rem;
+  color: #00ff88;
+  text-shadow: 0 0 10px #00ff88;
+  margin-bottom: 8px;
+}
+
+.game-win-badge p {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 5px;
+}
+
+.game-win-stars {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+/* INVITE CARD */
+.game-invite-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 25px 20px;
+  margin: 20px 0;
+}
+
+.game-invite-tag {
+  display: inline-block;
+  background: rgba(255,204,0,0.2);
+  color: #ffcc00;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.game-invite-name {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.game-invite-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.game-invite-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.8);
+}
+
+.game-invite-item i {
+  width: 20px;
+  color: #00ff88;
+}
+
+.game-maps-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #00cc66;
+  color: white;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: transform 0.3s;
+}
+
+.game-maps-btn:hover { transform: scale(1.05); }
+
+/* BUTTONS */
+.game-win-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.game-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.3s;
+  font-family: 'Nunito', sans-serif;
+}
+
+.game-btn:hover { transform: scale(1.03); }
+
+.game-btn-primary {
+  background: linear-gradient(135deg, #00ff88, #00cc66);
+  color: #0a0a1a;
+}
+
+.game-btn-secondary {
+  background: #25D366;
+  color: white;
+}
+
+.game-btn-copy {
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* DEV */
+.game-win-dev {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 15px;
+}
+
+.game-win-dev p {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 8px;
+}
+
+.game-dev-links {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.game-dev-links a {
+  color: rgba(255,255,255,0.3);
+  font-size: 1rem;
+  transition: color 0.3s;
+}
+
+.game-dev-links a:hover { color: #00ff88; }
+
+/* ============ MOBILE ============ */
+@media (max-width: 480px) {
+  .game-logo-text { font-size: 1.1rem; }
+  .game-start-info p:first-child { font-size: 1.5rem; }
+  .game-level h2 { font-size: 1.3rem; }
+  .game-invite-name { font-size: 1.5rem; }
+}

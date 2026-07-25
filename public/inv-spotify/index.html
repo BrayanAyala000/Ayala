@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎵 Party Playlist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="spotify-app">
+
+    <!-- HEADER -->
+    <div class="sp-header">
+      <div class="sp-header-left">
+        <i class="fa-solid fa-chevron-left"></i>
+      </div>
+      <span class="sp-header-title">Party Playlist</span>
+      <div class="sp-header-right">
+        <i class="fa-solid fa-ellipsis-vertical"></i>
+      </div>
+    </div>
+
+    <!-- COVER -->
+    <div class="sp-cover">
+      <div class="sp-cover-img" id="sp-cover"></div>
+      <div class="sp-cover-info">
+        <p class="sp-cover-type">INVITACIÓN EXCLUSIVA</p>
+        <h1 class="sp-cover-title" id="sp-name">María García</h1>
+        <p class="sp-cover-sub" id="sp-edad">Cumple 25 años</p>
+        <div class="sp-cover-meta">
+          <span id="sp-place">Salón de Eventos</span>
+          <span>•</span>
+          <span id="sp-date">15 de Agosto</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="sp-actions">
+      <button class="sp-action-btn"><i class="fa-solid fa-heart"></i></button>
+      <button class="sp-action-btn" id="sp-share-btn"><i class="fa-brands fa-whatsapp"></i></button>
+      <button class="sp-action-btn"><i class="fa-solid fa-arrow-down"></i></button>
+      <button class="sp-action-btn sp-play-btn" id="sp-play"><i class="fa-solid fa-play"></i></button>
+    </div>
+
+    <!-- TRACKLIST -->
+    <div class="sp-tracklist">
+      <div class="sp-track sp-track-header">
+        <span class="sp-track-num">#</span>
+        <span class="sp-track-info">DETALLES</span>
+        <span class="sp-track-dur"><i class="fa-solid fa-clock"></i></span>
+      </div>
+
+      <div class="sp-track" data-action="maps">
+        <span class="sp-track-num">1</span>
+        <div class="sp-track-info">
+          <p class="sp-track-name" id="sp-place2">Salón de Eventos</p>
+          <p class="sp-track-artist">📍 <span id="sp-address">Av. Libertador 1234</span></p>
+        </div>
+        <span class="sp-track-dur"><i class="fa-solid fa-location-arrow sp-green"></i></span>
+      </div>
+
+      <div class="sp-track" data-action="date">
+        <span class="sp-track-num">2</span>
+        <div class="sp-track-info">
+          <p class="sp-track-name" id="sp-date2">15 de Agosto, 2026</p>
+          <p class="sp-track-artist">📅 <span id="sp-time">18:00 hrs</span></p>
+        </div>
+        <span class="sp-track-dur"><i class="fa-solid fa-calendar sp-green"></i></span>
+      </div>
+
+      <div class="sp-track" data-action="dress">
+        <span class="sp-track-num">3</span>
+        <div class="sp-track-info">
+          <p class="sp-track-name" id="sp-dress">Casual elegante</p>
+          <p class="sp-track-artist">👕 Dress code</p>
+        </div>
+        <span class="sp-track-dur"><i class="fa-solid fa-shirt sp-green"></i></span>
+      </div>
+
+      <div class="sp-track" data-action="rsvp">
+        <span class="sp-track-num">4</span>
+        <div class="sp-track-info">
+          <p class="sp-track-name">Confirmar asistencia</p>
+          <p class="sp-track-artist">✅ RSVP</p>
+        </div>
+        <span class="sp-track-dur"><i class="fa-solid fa-check sp-green"></i></span>
+      </div>
+
+      <div class="sp-track" data-action="share">
+        <span class="sp-track-num">5</span>
+        <div class="sp-track-info">
+          <p class="sp-track-name">Compartir invitación</p>
+          <p class="sp-track-artist">📱 WhatsApp</p>
+        </div>
+        <span class="sp-track-dur"><i class="fa-brands fa-whatsapp sp-green"></i></span>
+      </div>
+    </div>
+
+    <!-- NOW PLAYING BAR -->
+    <div class="sp-now-playing" id="sp-now-playing">
+      <div class="sp-np-info">
+        <p class="sp-np-title" id="sp-np-title">María García</p>
+        <p class="sp-np-sub">Fiesta de Cumpleaños</p>
+      </div>
+      <div class="sp-np-controls">
+        <i class="fa-solid fa-forward"></i>
+      </div>
+    </div>
+
+    <!-- DEV -->
+    <div class="sp-dev">
+      <p>Made by <strong>Brayan Ayala</strong></p>
+      <div class="sp-dev-links">
+        <a id="sp-dev-wa" href="https://wa.me/59176527516" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+        <a id="sp-dev-fb" href="https://www.facebook.com/brayan.k.ayala.rgs" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

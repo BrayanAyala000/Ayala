@@ -1,0 +1,341 @@
+/* ============ MINECRAFT ============ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Press Start 2P', cursive;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* WORLD */
+.mc-world {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: #87CEEB;
+  overflow: hidden;
+}
+
+/* SKY */
+.mc-sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+}
+
+.mc-sun {
+  position: absolute;
+  top: 10%;
+  right: 15%;
+  width: 60px;
+  height: 60px;
+  background: #FFD700;
+  border-radius: 50%;
+  box-shadow: 0 0 30px rgba(255,215,0,0.6);
+}
+
+.mc-cloud {
+  position: absolute;
+  font-size: 2rem;
+  animation: float 20s linear infinite;
+}
+
+.mc-cloud.c1 { top: 10%; animation-delay: 0s; }
+.mc-cloud.c2 { top: 20%; animation-delay: -7s; font-size: 1.5rem; }
+.mc-cloud.c3 { top: 5%; animation-delay: -14s; font-size: 2.5rem; }
+
+@keyframes float {
+  from { transform: translateX(100vw); }
+  to { transform: translateX(-100px); }
+}
+
+/* GROUND */
+.mc-ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40%;
+}
+
+.mc-grass {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background: #4a8c2a;
+}
+
+.mc-dirt {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 20px);
+  background: #8B4513;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 40px,
+    rgba(0,0,0,0.1) 40px,
+    rgba(0,0,0,0.1) 42px
+  );
+}
+
+/* PLAYER */
+.mc-player {
+  position: absolute;
+  bottom: 40%;
+  left: 20%;
+  text-align: center;
+  animation: jump 1.5s ease-in-out infinite;
+}
+
+.mc-head { font-size: 2.5rem; }
+.mc-body { font-size: 1.5rem; margin-top: -10px; }
+
+@keyframes jump {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* SIGN */
+.mc-sign {
+  position: absolute;
+  bottom: 40%;
+  left: 55%;
+}
+
+.mc-sign-post {
+  width: 8px;
+  height: 40px;
+  background: #8B4513;
+  margin: 0 auto;
+}
+
+.mc-sign-board {
+  background: #C4A265;
+  border: 3px solid #8B4513;
+  padding: 8px 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.mc-sign-board:hover { transform: scale(1.05); }
+
+.mc-sign-board p {
+  font-size: 0.5rem;
+  color: #4a2800;
+  white-space: nowrap;
+}
+
+/* CRAFTING TABLE */
+.mc-craft {
+  position: absolute;
+  bottom: 40%;
+  right: 15%;
+  cursor: pointer;
+}
+
+.mc-craft-box {
+  font-size: 2rem;
+  transition: transform 0.3s;
+}
+
+.mc-craft-box:hover { transform: scale(1.2); }
+
+/* CHEST */
+.mc-chest {
+  position: absolute;
+  bottom: 40%;
+  right: 30%;
+  cursor: pointer;
+}
+
+.mc-chest-box {
+  font-size: 1.8rem;
+  transition: transform 0.3s;
+  animation: bounce-chest 2s ease-in-out infinite;
+}
+
+.mc-chest-box:hover { transform: scale(1.2); }
+
+@keyframes bounce-chest {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* ============ OVERLAY ============ */
+.mc-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+}
+
+.mc-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mc-card {
+  width: 90%;
+  max-width: 400px;
+  background: #C4A265;
+  border: 6px solid #8B4513;
+  box-shadow: 0 0 0 3px #4a2800;
+}
+
+/* CARD HEADER */
+.mc-card-header {
+  background: #4a8c2a;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 6px solid #8B4513;
+}
+
+.mc-inventory {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.mc-slot {
+  width: 40px;
+  height: 40px;
+  background: rgba(0,0,0,0.3);
+  border: 2px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.mc-card-header h1 {
+  font-size: 1rem;
+  color: white;
+  text-shadow: 2px 2px 0 #000;
+  margin-bottom: 8px;
+}
+
+.mc-card-header p {
+  font-size: 0.5rem;
+  color: #FFD700;
+}
+
+/* CARD BODY */
+.mc-card-body {
+  padding: 20px;
+}
+
+.mc-crafting-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.mc-slot-filled {
+  background: rgba(0,0,0,0.2);
+  border: 2px solid #4a2800;
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.mc-slot-filled span {
+  font-size: 1.2rem;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.mc-slot-filled p {
+  font-size: 0.4rem;
+  color: white;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.mc-address {
+  text-align: center;
+  font-size: 0.4rem;
+  color: white;
+  text-shadow: 1px 1px 0 #000;
+  padding: 8px;
+  background: rgba(0,0,0,0.2);
+}
+
+/* BUTTONS */
+.mc-card-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 20px 20px;
+}
+
+.mc-btn {
+  flex: 1;
+  min-width: 80px;
+  padding: 10px;
+  text-align: center;
+  text-decoration: none;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.5rem;
+  border: 3px solid;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mc-btn:hover { transform: scale(1.05); }
+
+.mc-btn-green {
+  background: #4a8c2a;
+  border-color: #2d5a1a;
+  color: white;
+}
+
+.mc-btn-blue {
+  background: #2566AF;
+  border-color: #1a4a7a;
+  color: white;
+}
+
+/* DEV */
+.mc-dev {
+  background: #4a2800;
+  padding: 12px;
+  text-align: center;
+}
+
+.mc-dev p {
+  font-size: 0.35rem;
+  color: #C4A265;
+  margin-bottom: 8px;
+}
+
+.mc-dev-links {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.mc-dev-links a {
+  color: #C4A265;
+  font-size: 0.8rem;
+  transition: color 0.3s;
+}
+
+.mc-dev-links a:hover { color: #FFD700; }

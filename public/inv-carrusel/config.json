@@ -1,0 +1,46 @@
+{
+  "evento": {
+    "tipo": "Fiesta de Cumpleaños",
+    "nombre": "¡Celebra conmigo!",
+    "honor": "María García",
+    "edad": "25",
+    "fecha": "2026-08-15T18:00:00",
+    "lugar": "Salón de Eventos La Estancia",
+    "direccion": "Av. Libertador 1234, Ciudad",
+    "ubicacion maps": "https://maps.google.com/?q=-34.603724,-58.381592",
+    "dress code": "Casual y divertido",
+    "colores tema": ["#FF6B9D", "#FF8C42", "#FFD93D", "#6BCB77", "#4ECDC4"],
+    "mensaje": "¡Tu presencia hará mi día más especial!"
+  },
+  "carrusel": [
+    {
+      "src": "assets/fotos/foto1.jpg",
+      "titulo": "Los mejores momentos 📸"
+    },
+    {
+      "src": "assets/fotos/foto2.jpg",
+      "titulo": "Recuerdos inolvidables ✨"
+    },
+    {
+      "src": "assets/fotos/foto3.jpg",
+      "titulo": "Celebrando juntos 🎉"
+    },
+    {
+      "src": "assets/fotos/foto4.jpg",
+      "titulo": "Alegría y diversión 🥳"
+    }
+  ],
+  "contacto": {
+    "whatsapp": "+59176527516",
+    "facebook": "brayan.k.ayala.rgs"
+  },
+  "rsvp": {
+    "googleForm": "https://docs.google.com/forms/d/e/1FAIpQLSdXXXXX/viewform"
+  },
+  "desarrollador": {
+    "nombre": "Brayan Ayala",
+    "whatsapp": "+59176527516",
+    "facebook": "brayan.k.ayala.rgs",
+    "mensaje": "¿Quieres una invitación así? ¡Contáctame!"
+  }
+}

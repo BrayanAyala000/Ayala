@@ -1,0 +1,470 @@
+/* ============ MAGAZINE REVISTA ============ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: #1a1a1a;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+.magazine {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* PAGES */
+.mag-page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+}
+
+.mag-page.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.mag-page.prev {
+  opacity: 0;
+  transform: translateX(-100%);
+}
+
+/* PAGE NUMBER */
+.mag-page-num {
+  position: absolute;
+  bottom: 80px;
+  right: 20px;
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 800;
+  color: rgba(255,255,255,0.1);
+}
+
+/* ============ COVER ============ */
+.mag-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mag-cover-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800') center/cover;
+}
+
+.mag-cover-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,0.3) 0%,
+    rgba(0,0,0,0.6) 50%,
+    rgba(0,0,0,0.9) 100%
+  );
+}
+
+.mag-cover-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 40px 20px;
+  color: white;
+}
+
+.mag-cover-tag {
+  display: inline-block;
+  background: #c9a050;
+  color: #1a1a1a;
+  padding: 6px 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.mag-cover-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+
+.mag-cover-subtitle {
+  font-size: 1.3rem;
+  font-weight: 300;
+  margin-bottom: 15px;
+  color: #e0d5c0;
+}
+
+.mag-cover-subtitle span {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: #c9a050;
+  font-size: 2rem;
+}
+
+.mag-cover-date {
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 30px;
+}
+
+.mag-cover-stripe {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #c9a050;
+  border-top: 1px solid rgba(201,160,80,0.3);
+  padding-top: 20px;
+}
+
+/* ============ PHOTO PAGES ============ */
+.mag-photo {
+  display: flex;
+  flex-direction: column;
+  background: #111;
+}
+
+.mag-photo-full {
+  flex: 1;
+  min-height: 70vh;
+  background-size: cover;
+  background-position: center;
+}
+
+.mag-photo-caption {
+  padding: 25px 30px;
+  text-align: center;
+}
+
+.mag-caption-line {
+  width: 40px;
+  height: 2px;
+  background: #c9a050;
+  margin: 0 auto 15px;
+}
+
+.mag-photo-caption p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.7);
+}
+
+/* ============ DETAILS ============ */
+.mag-details {
+  background: #fff;
+  color: #1a1a1a;
+}
+
+.mag-details-grid {
+  padding: 40px 30px;
+}
+
+.mag-detail-header {
+  margin-bottom: 30px;
+}
+
+.mag-detail-tag {
+  display: inline-block;
+  background: #1a1a1a;
+  color: #c9a050;
+  padding: 4px 12px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.mag-detail-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.mag-detail-item {
+  display: flex;
+  gap: 15px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.mag-detail-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #c9a050;
+}
+
+.mag-detail-content h3 {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(0,0,0,0.4);
+  margin-bottom: 4px;
+}
+
+.mag-detail-content p {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* ============ MAP ============ */
+.mag-map {
+  background: #fff;
+  color: #1a1a1a;
+}
+
+.mag-map-header {
+  padding: 40px 30px 20px;
+}
+
+.mag-map-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+}
+
+.mag-map-header p {
+  color: rgba(0,0,0,0.5);
+  font-size: 0.9rem;
+}
+
+.mag-map-container {
+  margin: 0 30px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.mag-map-link {
+  display: block;
+  margin: 20px 30px;
+  padding: 15px;
+  background: #25D366;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.3s;
+}
+
+.mag-map-link:hover { transform: scale(1.02); }
+
+/* ============ FINAL ============ */
+.mag-final {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  color: white;
+}
+
+.mag-final-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.mag-final-tag {
+  display: inline-block;
+  border: 1px solid #c9a050;
+  color: #c9a050;
+  padding: 5px 15px;
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.mag-final-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+.mag-final-btns {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.mag-btn {
+  display: block;
+  padding: 14px 30px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  border-radius: 50px;
+  transition: transform 0.3s;
+}
+
+.mag-btn:hover { transform: scale(1.05); }
+
+.mag-btn-yes {
+  background: #c9a050;
+  color: #1a1a1a;
+}
+
+.mag-btn-no {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.5);
+}
+
+.mag-final-share {
+  margin-bottom: 30px;
+}
+
+.mag-final-share p {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 10px;
+}
+
+.mag-share-btns {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.mag-share {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: transform 0.3s;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  cursor: pointer;
+}
+
+.mag-share:hover { transform: scale(1.1); }
+
+.mag-final-dev {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 20px;
+}
+
+.mag-final-dev p {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 8px;
+}
+
+.mag-dev-links {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.mag-dev-links a {
+  color: rgba(255,255,255,0.3);
+  font-size: 1rem;
+  transition: color 0.3s;
+}
+
+.mag-dev-links a:hover { color: #c9a050; }
+
+/* ============ NAVIGATION ============ */
+.mag-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 12px 20px;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+.mag-nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: transparent;
+  color: white;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.mag-nav-btn:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.4);
+}
+
+.mag-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.mag-nav-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.mag-nav-dots .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  transition: all 0.3s;
+}
+
+.mag-nav-dots .dot.active {
+  background: #c9a050;
+  transform: scale(1.2);
+}
+
+/* ============ MOBILE ============ */
+@media (max-width: 480px) {
+  .mag-cover-title { font-size: 2.5rem; }
+  .mag-cover-subtitle { font-size: 1rem; }
+  .mag-cover-subtitle span { font-size: 1.5rem; }
+  .mag-detail-header h2 { font-size: 1.4rem; }
+  .mag-final-title { font-size: 1.6rem; }
+}

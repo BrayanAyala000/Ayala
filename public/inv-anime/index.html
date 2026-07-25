@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍥 Anime Party</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Bangers&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="anime-app">
+
+    <!-- INTRO SCREEN -->
+    <div class="anime-screen active" id="screen-intro">
+      <div class="anime-bg-effects">
+        <div class="anime-particle p1"></div>
+        <div class="anime-particle p2"></div>
+        <div class="anime-particle p3"></div>
+        <div class="anime-particle p4"></div>
+        <div class="anime-particle p5"></div>
+      </div>
+
+      <div class="anime-intro-content">
+        <div class="anime-logo-container">
+          <div class="anime-power-ring"></div>
+          <div class="anime-power-ring ring2"></div>
+          <div class="anime-emblem" id="anime-emblem">🍥</div>
+        </div>
+
+        <h1 class="anime-title" id="anime-title">
+          <span class="anime-jp">お祝い</span>
+          <span class="anime-name" id="anime-name">María García</span>
+        </h1>
+
+        <div class="anime-subtitle">
+          <span id="anime-edad">Level 25</span> Power Unlocked
+        </div>
+
+        <button class="anime-start-btn" id="anime-start">
+          <span class="anime-btn-text">DESPIERTA TU PODER</span>
+          <div class="anime-btn-glow"></div>
+        </button>
+      </div>
+    </div>
+
+    <!-- INVITATION SCREEN -->
+    <div class="anime-screen" id="screen-invite">
+      <div class="anime-bg-effects">
+        <div class="anime-particle p1"></div>
+        <div class="anime-particle p2"></div>
+      </div>
+
+      <div class="anime-invite-content">
+        <!-- POWER LEVEL -->
+        <div class="anime-power-level">
+          <div class="anime-pl-label">PODER DE INVITACIÓN</div>
+          <div class="anime-pl-bar">
+            <div class="anime-pl-fill" id="anime-pl-fill"></div>
+          </div>
+          <div class="anime-pl-value" id="anime-pl-value">0</div>
+        </div>
+
+        <!-- DETAILS CARDS -->
+        <div class="anime-cards">
+          <div class="anime-card" data-delay="0">
+            <div class="anime-card-icon">📅</div>
+            <div class="anime-card-info">
+              <p class="anime-card-label">FECHA</p>
+              <p class="anime-card-value" id="anime-date">15 de Agosto</p>
+            </div>
+            <div class="anime-card-glow"></div>
+          </div>
+
+          <div class="anime-card" data-delay="1">
+            <div class="anime-card-icon">⏰</div>
+            <div class="anime-card-info">
+              <p class="anime-card-label">HORA</p>
+              <p class="anime-card-value" id="anime-time">18:00 hrs</p>
+            </div>
+            <div class="anime-card-glow"></div>
+          </div>
+
+          <div class="anime-card" data-delay="2">
+            <div class="anime-card-icon">📍</div>
+            <div class="anime-card-info">
+              <p class="anime-card-label">LUGAR</p>
+              <p class="anime-card-value" id="anime-place">Salón de Eventos</p>
+            </div>
+            <div class="anime-card-glow"></div>
+          </div>
+
+          <div class="anime-card" data-delay="3">
+            <div class="anime-card-icon">👕</div>
+            <div class="anime-card-info">
+              <p class="anime-card-label">VESTIMENTA</p>
+              <p class="anime-card-value" id="anime-dress">Casual elegante</p>
+            </div>
+            <div class="anime-card-glow"></div>
+          </div>
+        </div>
+
+        <!-- SPECIAL ATTACK -->
+        <div class="anime-special">
+          <div class="anime-special-label">ATAQUE ESPECIAL</div>
+          <div class="anime-special-name" id="anime-tipo">Cumpleaños</div>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="anime-btns">
+          <a id="anime-maps" href="#" target="_blank" class="anime-btn anime-btn-fire">
+            <i class="fa-solid fa-location-arrow"></i> MAPS
+          </a>
+          <a id="anime-rsvp" href="#" target="_blank" class="anime-btn anime-btn-blue">
+            <i class="fa-solid fa-check"></i> RSVP
+          </a>
+          <a id="anime-share" href="#" target="_blank" class="anime-btn anime-btn-green">
+            <i class="fa-brands fa-whatsapp"></i> SHARE
+          </a>
+        </div>
+
+        <div class="anime-dev">
+          <p>Powered by <strong>Brayan Ayala</strong></p>
+          <div class="anime-dev-links">
+            <a id="anime-dev-wa" href="https://wa.me/59176527516" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+            <a id="anime-dev-fb" href="https://www.facebook.com/brayan.k.ayala.rgs" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

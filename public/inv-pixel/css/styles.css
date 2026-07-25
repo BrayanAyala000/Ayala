@@ -1,0 +1,411 @@
+/* ============ PIXEL ART ============ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Press Start 2P', cursive;
+  background: #000;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  image-rendering: pixelated;
+}
+
+.pixel-scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.15) 2px,
+    rgba(0,0,0,0.15) 4px
+  );
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* SCREENS */
+.pixel-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s;
+}
+
+.pixel-screen.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.pixel-content {
+  text-align: center;
+  color: white;
+  padding: 20px;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* ============ STARS ============ */
+.pixel-stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.pixel-star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  animation: twinkle 1s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+/* ============ START ============ */
+.pixel-logo {
+  margin-bottom: 30px;
+}
+
+.pixel-logo .pixel-char {
+  font-size: 3rem;
+  animation: bounce 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8px); }
+}
+
+.pixel-logo h1 {
+  font-size: 2rem;
+  color: #ffcc00;
+  text-shadow: 4px 4px 0 #ff6600;
+  margin: 10px 0 5px;
+}
+
+.pixel-logo p {
+  font-size: 0.6rem;
+  color: #00ccff;
+  letter-spacing: 5px;
+}
+
+.pixel-name-box {
+  background: rgba(255,255,255,0.1);
+  border: 4px solid #ffcc00;
+  padding: 15px;
+  margin-bottom: 25px;
+}
+
+.pixel-name-box p {
+  font-size: 0.5rem;
+  color: #aaa;
+  margin-bottom: 5px;
+}
+
+.pixel-name-box h2 {
+  font-size: 1rem;
+  color: #00ff88;
+  margin-bottom: 5px;
+}
+
+.pixel-lv {
+  font-size: 0.6rem;
+  color: #ffcc00;
+}
+
+.pixel-btn {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  background: #000;
+  border: 4px solid #00ff88;
+  color: #00ff88;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 10px;
+}
+
+.pixel-btn:hover {
+  background: #00ff88;
+  color: #000;
+}
+
+.blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.pixel-credits {
+  font-size: 0.4rem;
+  color: #555;
+  margin-top: 20px;
+}
+
+/* ============ LEVELS ============ */
+.pixel-title {
+  font-size: 0.8rem;
+  color: #ffcc00;
+  margin-bottom: 25px;
+  text-shadow: 2px 2px 0 #ff6600;
+}
+
+.pixel-levels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.pixel-level {
+  background: rgba(255,255,255,0.05);
+  border: 4px solid #00ff88;
+  padding: 20px 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pixel-level:hover:not(.locked) {
+  background: rgba(0,255,136,0.1);
+  transform: scale(1.05);
+}
+
+.pixel-level.locked {
+  border-color: #555;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pixel-level-icon {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.pixel-level p {
+  font-size: 0.5rem;
+  color: white;
+}
+
+/* ============ HUD ============ */
+.pixel-hud {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.5rem;
+  margin-bottom: 20px;
+  color: white;
+}
+
+/* ============ DATE BOX ============ */
+.pixel-date-box, .pixel-place-box, .pixel-style-box {
+  background: rgba(255,255,255,0.05);
+  border: 4px solid #ffcc00;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.pixel-date-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.pixel-date-box p, .pixel-place-box p, .pixel-style-box p {
+  font-size: 0.6rem;
+  color: white;
+  margin-bottom: 5px;
+}
+
+/* ============ MAP ============ */
+.pixel-map {
+  position: relative;
+  width: 100%;
+  height: 120px;
+  background: #1a1a2e;
+  border: 2px solid #333;
+  margin-bottom: 15px;
+  overflow: hidden;
+}
+
+.pixel-player {
+  position: absolute;
+  left: 20%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  animation: walk 0.6s steps(2) infinite;
+}
+
+@keyframes walk {
+  50% { transform: translateY(-60%); }
+}
+
+.pixel-flag {
+  position: absolute;
+  right: 20%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+}
+
+.pixel-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 15px;
+  background: #25D366;
+  color: white;
+  text-decoration: none;
+  font-size: 0.5rem;
+  border: 2px solid #25D366;
+  transition: all 0.2s;
+}
+
+.pixel-link:hover {
+  background: transparent;
+  color: #25D366;
+}
+
+/* ============ STYLE ============ */
+.pixel-avatar {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  position: relative;
+  display: inline-block;
+}
+
+.pixel-outfit {
+  position: absolute;
+  bottom: -5px;
+  right: -10px;
+  font-size: 1.2rem;
+}
+
+.pixel-btn-next {
+  border-color: #00ccff;
+  color: #00ccff;
+}
+
+.pixel-btn-next:hover {
+  background: #00ccff;
+  color: #000;
+}
+
+/* ============ WIN ============ */
+.pixel-win-badge {
+  margin-bottom: 20px;
+}
+
+.pixel-trophy {
+  font-size: 3rem;
+  animation: bounce 0.5s ease-in-out infinite alternate;
+}
+
+.pixel-win-badge h1 {
+  font-size: 1.5rem;
+  color: #ffcc00;
+  text-shadow: 3px 3px 0 #ff6600;
+  margin: 10px 0 5px;
+}
+
+.pixel-win-badge p {
+  font-size: 0.6rem;
+  color: #00ff88;
+}
+
+.pixel-invite {
+  background: rgba(255,255,255,0.05);
+  border: 4px solid #ffcc00;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.pixel-invite-header {
+  margin-bottom: 10px;
+}
+
+.pixel-invite-header span {
+  background: #ffcc00;
+  color: #000;
+  padding: 4px 10px;
+  font-size: 0.4rem;
+}
+
+.pixel-invite h2 {
+  font-size: 1rem;
+  color: #00ff88;
+  margin-bottom: 15px;
+}
+
+.pixel-invite-details p {
+  font-size: 0.5rem;
+  color: white;
+  margin-bottom: 5px;
+}
+
+.pixel-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.pixel-btn-go {
+  background: #00ff88;
+  color: #000;
+  border-color: #00ff88;
+}
+
+.pixel-btn-share {
+  background: #25D366;
+  color: white;
+  border-color: #25D366;
+}
+
+.pixel-btn-copy {
+  background: transparent;
+  border-color: #666;
+  color: #666;
+}
+
+.pixel-dev {
+  border-top: 2px solid #333;
+  padding-top: 15px;
+}
+
+.pixel-dev p {
+  font-size: 0.4rem;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.pixel-dev-links {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.pixel-dev-links a {
+  color: #555;
+  font-size: 0.8rem;
+  transition: color 0.3s;
+}
+
+.pixel-dev-links a:hover { color: #00ff88; }

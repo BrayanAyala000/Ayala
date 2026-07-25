@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Invitación</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <!-- GLightbox -->
+  <link href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" rel="stylesheet">
+  <!-- CSS -->
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============ STORIES CONTAINER ============ -->
+  <div class="stories" id="stories">
+
+    <!-- Progress bar -->
+    <div class="stories-progress" id="stories-progress"></div>
+
+    <!-- Navigation -->
+    <button class="stories-nav stories-prev" id="stories-prev">
+      <i class="fa-solid fa-chevron-up"></i>
+    </button>
+    <button class="stories-nav stories-next" id="stories-next">
+      <i class="fa-solid fa-chevron-down"></i>
+    </button>
+
+    <!-- Counter -->
+    <div class="stories-counter">
+      <span id="stories-current">1</span> / <span id="stories-total">6</span>
+    </div>
+
+    <!-- ============ SLIDE 1: PORTADA ============ -->
+    <div class="story" data-story="0">
+      <div class="story-bg story-bg--gradient"></div>
+      <div class="story-content story-content--center">
+        <div class="story-emoji">🎉</div>
+        <p class="story-tag">Estás invitado a</p>
+        <h1 class="story-title" id="story-name">María García</h1>
+        <div class="story-line"></div>
+        <p class="story-subtitle"><span id="story-age">25</span> años</p>
+        <p class="story-date" id="story-date">15 de Agosto, 2026</p>
+      </div>
+      <div class="story-hint">
+        <span>Desliza hacia abajo</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+    </div>
+
+    <!-- ============ SLIDE 2: FOTO 1 ============ -->
+    <div class="story" data-story="1">
+      <div class="story-image" id="story-img-1" style="background-image: url('assets/fotos/foto1.jpg')"></div>
+      <div class="story-content story-content--bottom">
+        <p class="story-caption">Los mejores momentos 📸</p>
+      </div>
+    </div>
+
+    <!-- ============ SLIDE 3: DETALLES ============ -->
+    <div class="story" data-story="2">
+      <div class="story-bg story-bg--dark"></div>
+      <div class="story-content story-content--center">
+        <div class="story-details">
+          <div class="story-detail">
+            <i class="fa-regular fa-calendar"></i>
+            <div>
+              <span class="story-detail-label">Fecha</span>
+              <span class="story-detail-value" id="story-fecha">15 de Agosto</span>
+            </div>
+          </div>
+          <div class="story-detail">
+            <i class="fa-regular fa-clock"></i>
+            <div>
+              <span class="story-detail-label">Hora</span>
+              <span class="story-detail-value" id="story-hora">18:00</span>
+            </div>
+          </div>
+          <div class="story-detail">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <span class="story-detail-label">Lugar</span>
+              <span class="story-detail-value" id="story-lugar">Salón de Eventos</span>
+            </div>
+          </div>
+          <div class="story-detail">
+            <i class="fa-solid fa-shirt"></i>
+            <div>
+              <span class="story-detail-label">Vestimenta</span>
+              <span class="story-detail-value" id="story-dress">Casual</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ SLIDE 4: FOTO 2 ============ -->
+    <div class="story" data-story="3">
+      <div class="story-image" id="story-img-2" style="background-image: url('assets/fotos/foto2.jpg')"></div>
+      <div class="story-content story-content--bottom">
+        <p class="story-caption">Recuerdos inolvidables ✨</p>
+      </div>
+    </div>
+
+    <!-- ============ SLIDE 5: COUNTDOWN + MAPA ============ -->
+    <div class="story" data-story="4">
+      <div class="story-bg story-bg--ocean"></div>
+      <div class="story-content story-content--center">
+        <div class="story-countdown">
+          <p class="story-countdown-label">Faltan</p>
+          <div class="story-countdown-grid">
+            <div class="story-countdown-item">
+              <span class="story-countdown-num" id="s-days">00</span>
+              <span class="story-countdown-text">días</span>
+            </div>
+            <div class="story-countdown-item">
+              <span class="story-countdown-num" id="s-hours">00</span>
+              <span class="story-countdown-text">horas</span>
+            </div>
+            <div class="story-countdown-item">
+              <span class="story-countdown-num" id="s-minutes">00</span>
+              <span class="story-countdown-text">min</span>
+            </div>
+            <div class="story-countdown-item">
+              <span class="story-countdown-num" id="s-seconds">00</span>
+              <span class="story-countdown-text">seg</span>
+            </div>
+          </div>
+        </div>
+        <div class="story-map">
+          <iframe
+            id="story-map-iframe"
+            src="https://maps.google.com/maps?q=-34.603724,-58.381592&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            width="100%"
+            height="150"
+            style="border:0; border-radius: 12px;"
+            allowfullscreen=""
+            loading="lazy">
+          </iframe>
+          <a id="story-btn-maps" href="#" target="_blank" class="story-map-btn">
+            <i class="fa-solid fa-diamond-turn-right"></i> Cómo llegar
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ SLIDE 6: RSVP + SHARE ============ -->
+    <div class="story" data-story="5">
+      <div class="story-bg story-bg--final"></div>
+      <div class="story-content story-content--center">
+        <div class="story-final">
+          <div class="story-emoji">🎂</div>
+          <h2 class="story-final-title">¿Vienes?</h2>
+          <p class="story-final-text">Confirma tu asistencia</p>
+          <div class="story-rsvp">
+            <a id="story-rsvp-si" href="#" target="_blank" class="story-btn story-btn--yes">
+              ¡Ahí estaré!
+            </a>
+            <a id="story-rsvp-no" href="#" target="_blank" class="story-btn story-btn--no">
+              No podré
+            </a>
+          </div>
+          <div class="story-share">
+            <p class="story-share-label">Compartir</p>
+            <div class="story-share-btns">
+              <a id="story-whatsapp" href="#" target="_blank" class="story-share-btn">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+              <button class="story-share-btn" id="story-copy" onclick="copiarLink(event)">
+                <i class="fa-solid fa-link"></i>
+              </button>
+            </div>
+          </div>
+          <div class="story-dev">
+            <p>Hecho por <strong>Brayan Ayala</strong></p>
+            <div class="story-dev-links">
+              <a id="story-dev-wa" href="https://wa.me/59176527516" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+              <a id="story-dev-fb" href="https://www.facebook.com/brayan.k.ayala.rgs" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

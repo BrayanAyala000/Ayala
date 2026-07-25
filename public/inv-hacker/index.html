@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💀 HACKER INVITE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+
+  <div class="terminal">
+    <!-- TITLE BAR -->
+    <div class="term-bar">
+      <div class="term-dots">
+        <span class="dot-red"></span>
+        <span class="dot-yellow"></span>
+        <span class="dot-green"></span>
+      </div>
+      <span class="term-title">root@invitation:~#</span>
+    </div>
+
+    <!-- TERMINAL BODY -->
+    <div class="term-body" id="term-body">
+      <div class="term-output" id="term-output"></div>
+    </div>
+
+    <!-- INPUT -->
+    <div class="term-input-line">
+      <span class="term-prompt">root@party:~$</span>
+      <input type="text" id="term-input" class="term-input" autofocus autocomplete="off" placeholder="type 'help'...">
+    </div>
+  </div>
+
+  <!-- INVITATION CARD (hidden initially) -->
+  <div class="hack-card" id="hack-card">
+    <div class="hack-card-border"></div>
+    <div class="hack-card-content">
+      <div class="hack-card-header">
+        <div class="hack-glitch" data-text="INVITACIÓN DESBLOQUEADA">INVITACIÓN DESBLOQUEADA</div>
+      </div>
+      <h2 class="hack-name" id="hack-name">María García</h2>
+      <div class="hack-details">
+        <div class="hack-detail"><i class="fa-solid fa-calendar"></i> <span id="hack-date">15 de Agosto</span></div>
+        <div class="hack-detail"><i class="fa-solid fa-clock"></i> <span id="hack-time">18:00</span></div>
+        <div class="hack-detail"><i class="fa-solid fa-location-dot"></i> <span id="hack-place">Salón de Eventos</span></div>
+        <div class="hack-detail"><i class="fa-solid fa-shirt"></i> <span id="hack-dress">Casual elegante</span></div>
+      </div>
+      <div class="hack-btns">
+        <a id="hack-maps" href="#" target="_blank" class="hack-btn hack-btn-green"><i class="fa-solid fa-map"></i> MAPS</a>
+        <a id="hack-rsvp" href="#" target="_blank" class="hack-btn hack-btn-green"><i class="fa-solid fa-check"></i> RSVP</a>
+        <a id="hack-share" href="#" target="_blank" class="hack-btn hack-btn-green"><i class="fa-brands fa-whatsapp"></i> SHARE</a>
+        <button class="hack-btn hack-btn-gray" onclick="copiarHack(event)"><i class="fa-solid fa-link"></i> COPY</button>
+      </div>
+      <div class="hack-dev">
+        <p>Created by <strong>Brayan Ayala</strong></p>
+        <div class="hack-dev-links">
+          <a id="hack-dev-wa" href="https://wa.me/59176527516" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+          <a id="hack-dev-fb" href="https://www.facebook.com/brayan.k.ayala.rgs" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

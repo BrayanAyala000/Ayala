@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎮 Invitación Game</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="game-container">
+
+    <!-- SCREEN: START -->
+    <div class="game-screen active" id="screen-start">
+      <div class="game-scanlines"></div>
+      <div class="game-start-content">
+        <div class="game-logo">
+          <div class="game-logo-icon">🎮</div>
+          <h1 class="game-logo-text">INVITACIÓN</h1>
+          <p class="game-logo-sub">EDICIÓN ESPECIAL</p>
+        </div>
+        <div class="game-start-info">
+          <p id="game-honor">María García</p>
+          <p class="game-start-age">Lv. <span id="game-age">25</span></p>
+        </div>
+        <button class="game-start-btn" id="game-start-btn">
+          <span>INSERT COIN</span>
+          <span class="game-start-sub">Toca para comenzar</span>
+        </button>
+        <div class="game-credits">
+          <p>© 2026 - Hecho por <strong>Brayan Ayala</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN: LEVEL 1 - QUESTION -->
+    <div class="game-screen" id="screen-level1">
+      <div class="game-scanlines"></div>
+      <div class="game-level">
+        <div class="game-level-tag">NIVEL 1</div>
+        <h2>¿Vienes a la fiesta?</h2>
+        <div class="game-options">
+          <button class="game-option" data-correct="true">
+            <i class="fa-solid fa-check"></i> ¡Sí, ahí estaré!
+          </button>
+          <button class="game-option" data-correct="false">
+            <i class="fa-solid fa-xmark"></i> No puedo :(
+          </button>
+        </div>
+        <div class="game-feedback" id="feedback-1"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN: LEVEL 2 - TRIVIA -->
+    <div class="game-screen" id="screen-level2">
+      <div class="game-scanlines"></div>
+      <div class="game-level">
+        <div class="game-level-tag">NIVEL 2</div>
+        <h2>¿Cuántos años cumple?</h2>
+        <div class="game-options" id="trivia-age">
+          <!-- Se llena con JS -->
+        </div>
+        <div class="game-feedback" id="feedback-2"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN: LEVEL 3 - MEMORY -->
+    <div class="game-screen" id="screen-level3">
+      <div class="game-scanlines"></div>
+      <div class="game-level">
+        <div class="game-level-tag">NIVEL 3</div>
+        <h2>Memoriza el código</h2>
+        <div class="game-memory-code" id="memory-code">🎉🔥🎂</div>
+        <div class="game-memory-timer" id="memory-timer">3</div>
+        <div class="game-options" id="memory-options" style="display:none;">
+          <!-- Se llena con JS -->
+        </div>
+        <div class="game-feedback" id="feedback-3"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN: WIN / INVITATION -->
+    <div class="game-screen" id="screen-win">
+      <div class="game-scanlines"></div>
+      <div class="game-win-content">
+        <div class="game-win-badge">
+          <div class="game-win-stars">⭐⭐⭐</div>
+          <h1>¡FELICIDADES!</h1>
+          <p>Completaste todos los niveles</p>
+        </div>
+
+        <div class="game-invite-card">
+          <div class="game-invite-header">
+            <div class="game-invite-tag" id="game-tipo">Fiesta de Cumpleaños</div>
+          </div>
+          <h2 class="game-invite-name" id="game-invite-name">María García</h2>
+          <div class="game-invite-details">
+            <div class="game-invite-item">
+              <i class="fa-solid fa-calendar"></i>
+              <span id="game-fecha">15 de Agosto</span>
+            </div>
+            <div class="game-invite-item">
+              <i class="fa-solid fa-clock"></i>
+              <span id="game-hora">18:00 hrs</span>
+            </div>
+            <div class="game-invite-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span id="game-lugar">Salón de Eventos</span>
+            </div>
+            <div class="game-invite-item">
+              <i class="fa-solid fa-shirt"></i>
+              <span id="game-dress">Casual elegante</span>
+            </div>
+          </div>
+          <a id="game-maps" href="#" target="_blank" class="game-maps-btn">
+            <i class="fa-solid fa-map-location-dot"></i> Cómo llegar
+          </a>
+        </div>
+
+        <div class="game-win-btns">
+          <a id="game-rsvp" href="#" target="_blank" class="game-btn game-btn-primary">
+            <i class="fa-solid fa-check"></i> Confirmar asistencia
+          </a>
+          <a id="game-share" href="#" target="_blank" class="game-btn game-btn-secondary">
+            <i class="fa-brands fa-whatsapp"></i> Compartir
+          </a>
+          <button class="game-btn game-btn-copy" onclick="copiarJuego(event)">
+            <i class="fa-solid fa-link"></i> Copiar enlace
+          </button>
+        </div>
+
+        <div class="game-win-dev">
+          <p>Game by <strong>Brayan Ayala</strong></p>
+          <div class="game-dev-links">
+            <a id="game-dev-wa" href="https://wa.me/59176527516" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+            <a id="game-dev-fb" href="https://www.facebook.com/brayan.k.ayala.rgs" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

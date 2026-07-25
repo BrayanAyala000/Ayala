@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍄 Super Mario Party</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="mario-world">
+
+    <!-- SKY & CLOUDS -->
+    <div class="mario-sky">
+      <div class="mario-cloud m1">☁️</div>
+      <div class="mario-cloud m2">☁️</div>
+      <div class="mario-cloud m3">☁️</div>
+      <div class="mario-hill h1"></div>
+      <div class="mario-hill h2"></div>
+    </div>
+
+    <!-- GROUND -->
+    <div class="mario-ground">
+      <div class="mario-bricks" id="mario-bricks"></div>
+      <div class="mario-floor"></div>
+    </div>
+
+    <!-- MARIO PLAYER -->
+    <div class="mario-player" id="mario-player">
+      <div class="mario-mario">🧑‍🔧</div>
+    </div>
+
+    <!-- QUESTION BLOCKS -->
+    <div class="mario-blocks">
+      <div class="mario-qblock" data-block="1" id="mario-block1">
+        <span>?</span>
+      </div>
+      <div class="mario-qblock" data-block="2" id="mario-block2">
+        <span>?</span>
+      </div>
+      <div class="mario-qblock" data-block="3" id="mario-block3">
+        <span>?</span>
+      </div>
+    </div>
+
+    <!-- PIPES -->
+    <div class="mario-pipe pipe-left"></div>
+    <div class="mario-pipe pipe-right"></div>
+
+    <!-- COINS -->
+    <div class="mario-coins" id="mario-coins">
+      <div class="mario-coin" style="left:30%; animation-delay:0s;">🪙</div>
+      <div class="mario-coin" style="left:50%; animation-delay:0.3s;">🪙</div>
+      <div class="mario-coin" style="left:70%; animation-delay:0.6s;">🪙</div>
+    </div>
+
+    <!-- SCORE -->
+    <div class="mario-hud">
+      <div class="mario-score">
+        <span>COINS: <span id="mario-coin-count">0</span></span>
+      </div>
+      <div class="mario-score">
+        <span>WORLD</span>
+        <span id="mario-world">1-1</span>
+      </div>
+    </div>
+
+    <!-- FLAG -->
+    <div class="mario-flag" id="mario-flag">
+      <div class="mario-flag-pole"></div>
+      <div class="mario-flag-banner">🏁</div>
+    </div>
+
+  </div>
+
+  <!-- INVITATION OVERLAY -->
+  <div class="mario-overlay" id="mario-overlay">
+    <div class="mario-card">
+      <div class="mario-card-header">
+        <div class="mario-card-title">YOU GOT A INVITATION!</div>
+        <div class="mario-card-item">📬</div>
+      </div>
+
+      <div class="mario-card-body">
+        <h1 id="mario-name">María García</h1>
+        <p class="mario-card-sub" id="mario-edad">Cumple 25 años</p>
+
+        <div class="mario-details">
+          <div class="mario-detail">
+            <span>📅</span>
+            <p id="mario-date">15 de Agosto</p>
+          </div>
+          <div class="mario-detail">
+            <span>⏰</span>
+            <p id="mario-time">18:00 hrs</p>
+          </div>
+          <div class="mario-detail">
+            <span>📍</span>
+            <p id="mario-place">Salón de Eventos</p>
+          </div>
+          <div class="mario-detail">
+            <span>👕</span>
+            <p id="mario-dress">Casual elegante</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mario-card-btns">
+        <a id="mario-maps" href="#" target="_blank" class="mario-btn mario-btn-green">
+          <i class="fa-solid fa-location-arrow"></i> MAPS
+        </a>
+        <a id="mario-rsvp" href="#" target="_blank" class="mario-btn mario-btn-red">
+          <i class="fa-solid fa-check"></i> RSVP
+        </a>
+        <a id="mario-share" href="#" target="_blank" class="mario-btn mario-btn-green">
+          <i class="fa-brands fa-whatsapp"></i> SHARE
+        </a>
+      </div>
+
+      <div class="mario-card-dev">
+        <p>Made by <strong>Brayan Ayala</strong></p>
+        <div class="mario-dev-links">
+          <a id="mario-dev-wa" href="https://wa.me/59176527516" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+          <a id="mario-dev-fb" href="https://www.facebook.com/brayan.k.ayala.rgs" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

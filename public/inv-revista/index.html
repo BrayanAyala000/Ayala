@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revista - Invitación</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- MAGAZINE COVER -->
+  <div class="magazine" id="magazine">
+
+    <!-- PAGE 1: PORTADA -->
+    <div class="mag-page mag-cover active" data-page="0">
+      <div class="mag-cover-image" id="mag-cover-img"></div>
+      <div class="mag-cover-overlay"></div>
+      <div class="mag-cover-content">
+        <div class="mag-cover-tag">Edición Especial</div>
+        <h1 class="mag-cover-title" id="mag-name">María García</h1>
+        <div class="mag-cover-subtitle">Celebra sus <span id="mag-age">25</span> años</div>
+        <div class="mag-cover-date" id="mag-date">15 de Agosto, 2026</div>
+        <div class="mag-cover-stripe">
+          <span>FIESTA</span>
+          <span>•</span>
+          <span>CELEBRACIÓN</span>
+          <span>•</span>
+          <span>DIVERSIÓN</span>
+        </div>
+      </div>
+      <div class="mag-page-num">01</div>
+    </div>
+
+    <!-- PAGE 2: FOTO -->
+    <div class="mag-page mag-photo" data-page="1">
+      <div class="mag-photo-full" id="mag-photo-1"></div>
+      <div class="mag-photo-caption">
+        <div class="mag-caption-line"></div>
+        <p>"Los mejores momentos se viven con alegría"</p>
+      </div>
+      <div class="mag-page-num">02</div>
+    </div>
+
+    <!-- PAGE 3: DETALLES -->
+    <div class="mag-page mag-details" data-page="2">
+      <div class="mag-details-grid">
+        <div class="mag-detail-header">
+          <div class="mag-detail-tag">La Fiesta</div>
+          <h2>Todo lo que necesitas saber</h2>
+        </div>
+        <div class="mag-detail-item">
+          <div class="mag-detail-num">01</div>
+          <div class="mag-detail-content">
+            <h3>Fecha</h3>
+            <p id="mag-fecha">15 de Agosto, 2026</p>
+          </div>
+        </div>
+        <div class="mag-detail-item">
+          <div class="mag-detail-num">02</div>
+          <div class="mag-detail-content">
+            <h3>Hora</h3>
+            <p id="mag-hora">18:00 hrs</p>
+          </div>
+        </div>
+        <div class="mag-detail-item">
+          <div class="mag-detail-num">03</div>
+          <div class="mag-detail-content">
+            <h3>Lugar</h3>
+            <p id="mag-lugar">Salón de Eventos</p>
+          </div>
+        </div>
+        <div class="mag-detail-item">
+          <div class="mag-detail-num">04</div>
+          <div class="mag-detail-content">
+            <h3>Vestimenta</h3>
+            <p id="mag-dress">Casual elegante</p>
+          </div>
+        </div>
+      </div>
+      <div class="mag-page-num">03</div>
+    </div>
+
+    <!-- PAGE 4: FOTO 2 -->
+    <div class="mag-page mag-photo" data-page="3">
+      <div class="mag-photo-full" id="mag-photo-2"></div>
+      <div class="mag-photo-caption">
+        <div class="mag-caption-line"></div>
+        <p>"Cada foto cuenta una historia"</p>
+      </div>
+      <div class="mag-page-num">04</div>
+    </div>
+
+    <!-- PAGE 5: MAPA -->
+    <div class="mag-page mag-map" data-page="4">
+      <div class="mag-map-header">
+        <div class="mag-detail-tag">Ubicación</div>
+        <h2 id="mag-lugar2">Salón de Eventos</h2>
+        <p id="mag-direccion">Av. Libertador 1234</p>
+      </div>
+      <div class="mag-map-container">
+        <iframe
+          id="mag-map-iframe"
+          src="https://maps.google.com/maps?q=-34.603724,-58.381592&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          width="100%"
+          height="300"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy">
+        </iframe>
+      </div>
+      <a id="mag-btn-maps" href="#" target="_blank" class="mag-map-link">
+        <i class="fa-solid fa-location-arrow"></i> Cómo llegar
+      </a>
+      <div class="mag-page-num">05</div>
+    </div>
+
+    <!-- PAGE 6: RSVP + FINAL -->
+    <div class="mag-page mag-final" data-page="5">
+      <div class="mag-final-content">
+        <div class="mag-final-tag">Confirma tu asistencia</div>
+        <h2 class="mag-final-title">¿Vienes a la fiesta?</h2>
+        <div class="mag-final-btns">
+          <a id="mag-rsvp-si" href="#" target="_blank" class="mag-btn mag-btn-yes">¡Allí estaré!</a>
+          <a id="mag-rsvp-no" href="#" target="_blank" class="mag-btn mag-btn-no">No podré</a>
+        </div>
+        <div class="mag-final-share">
+          <p>Compartir</p>
+          <div class="mag-share-btns">
+            <a id="mag-whatsapp" href="#" target="_blank" class="mag-share"><i class="fa-brands fa-whatsapp"></i></a>
+            <button class="mag-share" onclick="copiarMag(event)"><i class="fa-solid fa-link"></i></button>
+          </div>
+        </div>
+        <div class="mag-final-dev">
+          <p>Hecho por <strong>Brayan Ayala</strong></p>
+          <div class="mag-dev-links">
+            <a id="mag-dev-wa" href="https://wa.me/59176527516" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+            <a id="mag-dev-fb" href="https://www.facebook.com/brayan.k.ayala.rgs" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="mag-page-num">06</div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="mag-nav">
+      <button class="mag-nav-btn mag-prev" id="mag-prev"><i class="fa-solid fa-arrow-left"></i></button>
+      <div class="mag-nav-dots" id="mag-dots"></div>
+      <button class="mag-nav-btn mag-next" id="mag-next"><i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

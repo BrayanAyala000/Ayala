@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>WhatsApp - Invitación</title>
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <!-- CSS -->
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============ WHATSAPP APP ============ -->
+  <div class="wa-app">
+
+    <!-- Status bar -->
+    <div class="wa-statusbar">
+      <span class="wa-time" id="wa-time">12:00</span>
+      <div class="wa-statusbar-icons">
+        <i class="fa-solid fa-signal"></i>
+        <i class="fa-solid fa-wifi"></i>
+        <i class="fa-solid fa-battery-full"></i>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <div class="wa-header">
+      <button class="wa-back"><i class="fa-solid fa-arrow-left"></i></button>
+      <div class="wa-avatar" id="wa-avatar">MG</div>
+      <div class="wa-header-info">
+        <div class="wa-header-name" id="wa-header-name">María García</div>
+        <div class="wa-header-status">en línea</div>
+      </div>
+      <div class="wa-header-actions">
+        <button><i class="fa-solid fa-video"></i></button>
+        <button><i class="fa-solid fa-phone"></i></button>
+        <button><i class="fa-solid fa-ellipsis-vertical"></i></button>
+      </div>
+    </div>
+
+    <!-- Chat -->
+    <div class="wa-chat" id="wa-chat">
+      <div class="wa-chat-bg"></div>
+      <div class="wa-messages" id="wa-messages">
+        <!-- Los mensajes se generan dinámicamente -->
+      </div>
+    </div>
+
+    <!-- Typing indicator -->
+    <div class="wa-typing" id="wa-typing">
+      <div class="wa-typing-bubble">
+        <div class="wa-typing-dot"></div>
+        <div class="wa-typing-dot"></div>
+        <div class="wa-typing-dot"></div>
+      </div>
+    </div>
+
+    <!-- Input bar -->
+    <div class="wa-input-bar">
+      <button class="wa-emoji-btn"><i class="fa-regular fa-face-smile"></i></button>
+      <div class="wa-input-field">
+        <span class="wa-input-placeholder" id="wa-input-text">Escribir mensaje</span>
+      </div>
+      <button class="wa-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+</body>
+</html>

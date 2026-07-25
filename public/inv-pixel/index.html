@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎮 Pixel Party</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div class="pixel-scanlines"></div>
+
+  <!-- START SCREEN -->
+  <div class="pixel-screen active" id="screen-start">
+    <div class="pixel-stars" id="pixel-stars"></div>
+    <div class="pixel-content">
+      <div class="pixel-logo">
+        <div class="pixel-char">🕺</div>
+        <h1>PARTY</h1>
+        <p>INVITATION</p>
+      </div>
+      <div class="pixel-name-box">
+        <p>PLAYER 1:</p>
+        <h2 id="pixel-name">María García</h2>
+        <p class="pixel-lv">LVL <span id="pixel-age">25</span></p>
+      </div>
+      <button class="pixel-btn" id="pixel-start">
+        <span class="blink">▶ PRESS START</span>
+      </button>
+      <p class="pixel-credits">© 2026 Brayan Ayala</p>
+    </div>
+  </div>
+
+  <!-- LEVEL SELECT -->
+  <div class="pixel-screen" id="screen-levels">
+    <div class="pixel-content">
+      <h2 class="pixel-title">SELECT LEVEL</h2>
+      <div class="pixel-levels">
+        <div class="pixel-level" data-level="1">
+          <div class="pixel-level-icon">📅</div>
+          <p>DATE</p>
+        </div>
+        <div class="pixel-level" data-level="2">
+          <div class="pixel-level-icon">📍</div>
+          <p>PLACE</p>
+        </div>
+        <div class="pixel-level" data-level="3">
+          <div class="pixel-level-icon">👕</div>
+          <p>STYLE</p>
+        </div>
+        <div class="pixel-level locked" data-level="4">
+          <div class="pixel-level-icon">🎁</div>
+          <p>RSVP</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL 1: DATE -->
+  <div class="pixel-screen" id="screen-level1">
+    <div class="pixel-content">
+      <div class="pixel-hud">
+        <span>LVL 1</span>
+        <span id="pixel-hearts">❤️❤️❤️</span>
+      </div>
+      <h2 class="pixel-title">WHEN IS THE PARTY?</h2>
+      <div class="pixel-date-box">
+        <div class="pixel-date-icon">📅</div>
+        <p id="pixel-date">15 de Agosto, 2026</p>
+        <p id="pixel-time">18:00 hrs</p>
+      </div>
+      <button class="pixel-btn pixel-btn-next" onclick="showScreen('screen-level2')">NEXT →</button>
+    </div>
+  </div>
+
+  <!-- LEVEL 2: PLACE -->
+  <div class="pixel-screen" id="screen-level2">
+    <div class="pixel-content">
+      <div class="pixel-hud">
+        <span>LVL 2</span>
+        <span id="pixel-hearts2">❤️❤️❤️</span>
+      </div>
+      <h2 class="pixel-title">WHERE IS THE PARTY?</h2>
+      <div class="pixel-place-box">
+        <div class="pixel-map">
+          <div class="pixel-player">🕺</div>
+          <div class="pixel-flag">🏁</div>
+        </div>
+        <p id="pixel-place">Salón de Eventos</p>
+        <p id="pixel-address">Av. Libertador 1234</p>
+        <a id="pixel-maps" href="#" target="_blank" class="pixel-link">
+          <i class="fa-solid fa-location-arrow"></i> GO THERE
+        </a>
+      </div>
+      <button class="pixel-btn pixel-btn-next" onclick="showScreen('screen-level3')">NEXT →</button>
+    </div>
+  </div>
+
+  <!-- LEVEL 3: STYLE -->
+  <div class="pixel-screen" id="screen-level3">
+    <div class="pixel-content">
+      <div class="pixel-hud">
+        <span>LVL 3</span>
+        <span id="pixel-hearts3">❤️❤️❤️</span>
+      </div>
+      <h2 class="pixel-title">DRESS CODE</h2>
+      <div class="pixel-style-box">
+        <div class="pixel-avatar">
+          <div class="pixel-body">👨‍🎤</div>
+          <div class="pixel-outfit" id="pixel-dress-icon">👔</div>
+        </div>
+        <p id="pixel-dress">Casual elegante</p>
+      </div>
+      <button class="pixel-btn pixel-btn-next" onclick="showScreen('screen-win')">NEXT →</button>
+    </div>
+  </div>
+
+  <!-- WIN SCREEN -->
+  <div class="pixel-screen" id="screen-win">
+    <div class="pixel-content">
+      <div class="pixel-win-badge">
+        <div class="pixel-trophy">🏆</div>
+        <h1>YOU WIN!</h1>
+        <p>+1000 XP</p>
+      </div>
+      <div class="pixel-invite">
+        <div class="pixel-invite-header">
+          <span id="pixel-tipo2">Fiesta de Cumpleaños</span>
+        </div>
+        <h2 id="pixel-name2">María García</h2>
+        <div class="pixel-invite-details">
+          <p>📅 <span id="pixel-date2">15 de Agosto</span></p>
+          <p>📍 <span id="pixel-place2">Salón de Eventos</span></p>
+        </div>
+      </div>
+      <div class="pixel-btns">
+        <a id="pixel-rsvp" href="#" target="_blank" class="pixel-btn pixel-btn-go">
+          <i class="fa-solid fa-check"></i> CONFIRM
+        </a>
+        <a id="pixel-share" href="#" target="_blank" class="pixel-btn pixel-btn-share">
+          <i class="fa-brands fa-whatsapp"></i> SHARE
+        </a>
+        <button class="pixel-btn pixel-btn-copy" onclick="copiarPixel(event)">
+          <i class="fa-solid fa-link"></i> COPY LINK
+        </button>
+      </div>
+      <div class="pixel-dev">
+        <p>Made by <strong>Brayan Ayala</strong></p>
+        <div class="pixel-dev-links">
+          <a id="pixel-dev-wa" href="https://wa.me/59176527516" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+          <a id="pixel-dev-fb" href="https://www.facebook.com/brayan.k.ayala.rgs" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
