@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Feliz Cumpleaños!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Snowburst+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--ice:#a8d8ea;--white:#fff;--silver:#c0c0c0;--lilac:#b8a9c9;--gold:#ffd700;--deep1:#0a1628;--deep2:#1a2a4a;--deep3:#2a3a5a}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  background:linear-gradient(180deg,var(--deep1),var(--deep2) 50%,var(--deep3));
+  font-family:'Inter',sans-serif;
+  color:var(--white);
+  overflow-x:hidden;
+  position:relative;
+  text-align:center;
+}
+#frost-overlay{
+  position:fixed;inset:0;z-index:100;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 0%,rgba(255,255,255,0.08) 100%);
+  animation:frostSpread 2.5s ease-out forwards;
+}
+@keyframes frostSpread{
+  0%{opacity:1;clip-path:inset(0 50% 0 50%)}
+  60%{opacity:1;clip-path:inset(0 5% 0 5%)}
+  100%{opacity:0;clip-path:inset(0 0 0 0)}
+}
+
+/* Aurora */
+#aurora{
+  position:fixed;top:0;left:0;width:100%;height:220px;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,
+    rgba(100,200,180,0.12) 0%,
+    rgba(80,140,200,0.08) 30%,
+    rgba(120,80,180,0.06) 60%,
+    transparent 100%
+  );
+  animation:auroraUndulate 12s ease-in-out infinite alternate;
+  filter:blur(30px);
+}
+@keyframes auroraUndulate{
+  0%{transform:translateX(-40px) skewX(-3deg);opacity:.7}
+  33%{transform:translateX(30px) skewX(2deg);opacity:1}
+  66%{transform:translateX(-20px) skewX(-1deg);opacity:.85}
+  100%{transform:translateX(50px) skewX(4deg);opacity:.65}
+}
+
+/* Snowflakes */
+.snowflake{
+  position:fixed;z-index:2;pointer-events:none;
+  color:var(--white);opacity:.7;
+  animation:snowfall linear infinite;
+  will-change:transform;
+}
+@keyframes snowfall{
+  0%{transform:translateY(-20px) translateX(0) rotate(0deg)}
+  25%{transform:translateY(25vh) translateX(15px) rotate(90deg)}
+  50%{transform:translateY(50vh) translateX(-10px) rotate(180deg)}
+  75%{transform:translateY(75vh) translateX(20px) rotate(270deg)}
+  100%{transform:translateY(105vh) translateX(-5px) rotate(360deg)}
+}
+
+/* Ice crystals */
+.ice-crystal{
+  position:fixed;z-index:1;pointer-events:none;opacity:.15;
+  width:60px;height:60px;
+  background:linear-gradient(135deg,var(--ice),var(--white));
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  animation:crystalSpin 20s linear infinite;
+}
+@keyframes crystalSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+
+/* Confetti */
+.confetti-piece{
+  position:fixed;z-index:2;pointer-events:none;
+  width:8px;height:8px;
+  border-radius:1px;
+  animation:confettiFall linear infinite;
+}
+@keyframes confettiFall{
+  0%{transform:translateY(-10px) translateX(0) rotate(0deg);opacity:1}
+  100%{transform:translateY(105vh) translateX(var(--drift)) rotate(720deg);opacity:.3}
+}
+
+/* Main container */
+.page-content{position:relative;z-index:10;max-width:700px;margin:0 auto;padding:2rem 1.5rem 4rem}
+
+/* Title */
+h1{
+  font-family:'Snowburst One',cursive;
+  font-size:clamp(2rem,7vw,4rem);
+  color:var(--white);
+  text-shadow:
+    0 0 10px rgba(168,216,234,.8),
+    0 0 30px rgba(168,216,234,.5),
+    0 0 60px rgba(100,160,220,.3);
+  margin:1.5rem 0 .5rem;
+  animation:titleShimmer 3s ease-in-out infinite alternate;
+  line-height:1.2;
+}
+@keyframes titleShimmer{
+  0%{text-shadow:0 0 10px rgba(168,216,234,.8),0 0 30px rgba(168,216,234,.5),0 0 60px rgba(100,160,220,.3)}
+  100%{text-shadow:0 0 15px rgba(255,255,255,.9),0 0 40px rgba(168,216,234,.7),0 0 80px rgba(100,160,220,.5)}
+}
+.subtitle{
+  font-family:'Inter',sans-serif;font-size:1.1rem;color:var(--ice);
+  font-weight:300;margin-bottom:2rem;letter-spacing:.5px;
+}
+
+/* Photo */
+.photo-container{
+  width:200px;height:200px;margin:1.5rem auto;position:relative;
+  border-radius:50%;
+}
+.photo-frame{
+  position:absolute;inset:-8px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--ice),var(--white),var(--ice),var(--silver),var(--white),var(--ice));
+  animation:frameRotate 8s linear infinite;
+  filter:drop-shadow(0 0 12px rgba(168,216,234,.6));
+}
+@keyframes frameRotate{0%{filter:drop-shadow(0 0 12px rgba(168,216,234,.6)) hue-rotate(0deg)}100%{filter:drop-shadow(0 0 20px rgba(168,216,234,.8)) hue-rotate(30deg)}}
+.photo-frame::after{
+  content:'';position:absolute;inset:3px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,transparent 0deg 28deg,rgba(255,255,255,.3) 28deg 30deg);
+}
+.photo-inner{
+  position:relative;z-index:2;width:200px;height:200px;border-radius:50%;
+  background:linear-gradient(135deg,var(--deep2),var(--deep1));
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.photo-inner img{width:100%;height:100%;object-fit:cover}
+.photo-placeholder{font-size:4rem;line-height:1}
+
+/* Info */
+.info-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:1rem;margin:2rem 0;
+}
+.info-card{
+  background:rgba(255,255,255,.06);border:1px solid rgba(168,216,234,.2);
+  border-radius:16px;padding:1.2rem .8rem;
+  backdrop-filter:blur(8px);
+  transition:transform .3s,box-shadow .3s;
+}
+.info-card:hover{transform:translateY(-4px);box-shadow:0 8px 25px rgba(168,216,234,.15)}
+.info-card i{font-size:1.4rem;color:var(--ice);margin-bottom:.4rem;display:block}
+.info-card .label{font-size:.7rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--silver);margin-bottom:.2rem}
+.info-card .value{font-size:1.1rem;font-weight:600;color:var(--white)}
+
+/* Cake */
+.cake-section{margin:3rem 0 2rem}
+.cake-wrapper{display:inline-block;position:relative}
+.cake{position:relative;width:220px;margin:0 auto}
+.cake-layer{
+  border-radius:12px;margin:0 auto;position:relative;overflow:hidden;
+}
+.cake-layer::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 55deg,rgba(168,216,234,.15) 55deg 60deg);
+  animation:cakePatternSpin 15s linear infinite;
+}
+@keyframes cakePatternSpin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+.cake-top{width:160px;height:50px;background:linear-gradient(180deg,#e8f4f8,#c8e6f0);margin:0 auto;border-radius:12px 12px 0 0}
+.cake-mid{width:200px;height:60px;background:linear-gradient(180deg,#b0d8e8,#8cc0d4);margin:0 auto}
+.cake-bot{width:220px;height:50px;background:linear-gradient(180deg,#98b8cc,#7898b0);margin:0 auto;border-radius:0 0 16px 16px}
+.snow-drip{
+  position:absolute;bottom:0;width:100%;height:20px;
+  background:radial-gradient(ellipse at 50% -10px,rgba(255,255,255,.7) 0%,transparent 70%);
+}
+
+/* Candles */
+.candles{display:flex;justify-content:center;gap:28px;margin-bottom:6px;position:relative;z-index:5}
+.candle{display:flex;flex-direction:column;align-items:center}
+.candle-body{width:10px;height:40px;background:linear-gradient(90deg,var(--ice),#d0e8f0,var(--ice));border-radius:3px}
+.flame{
+  width:14px;height:20px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+  background:radial-gradient(ellipse at center bottom,#fff 0%,#a8d8ea 40%,#6aaccf 70%,transparent 100%);
+  box-shadow:0 0 8px 2px rgba(168,216,234,.8),0 0 20px 6px rgba(168,216,234,.4);
+  animation:flicker 1.5s ease-in-out infinite alternate;
+}
+@keyframes flicker{
+  0%{transform:scaleY(1) scaleX(1) translateY(0);opacity:1}
+  50%{transform:scaleY(1.1) scaleX(.9) translateY(-1px);opacity:.9}
+  100%{transform:scaleY(.95) scaleX(1.05) translateY(1px);opacity:1}
+}
+
+/* Buttons */
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin:2.5rem 0}
+.btn{
+  padding:.8rem 1.8rem;border:none;border-radius:50px;
+  font-family:'Inter',sans-serif;font-size:.95rem;font-weight:600;
+  cursor:pointer;transition:all .3s;position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--ice),#80c4dc);color:var(--deep1);
+  box-shadow:0 4px 20px rgba(168,216,234,.4);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(168,216,234,.6)}
+.btn-secondary{
+  background:rgba(255,255,255,.1);color:var(--white);
+  border:1px solid rgba(168,216,234,.3);
+}
+.btn-secondary:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.btn-reset{
+  background:rgba(255,255,255,.05);color:var(--silver);
+  border:1px solid rgba(192,192,192,.2);
+}
+.btn-reset:hover{background:rgba(255,255,255,.1);color:var(--white)}
+
+/* Snow flurry on click */
+.snow-flurry{
+  position:fixed;pointer-events:none;z-index:999;
+  animation:snowFlurry .8s ease-out forwards;
+}
+@keyframes snowFlurry{
+  0%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(2.5) translateY(-40px)}
+}
+
+/* Message */
+.message-box{
+  background:rgba(255,255,255,.05);border:1px solid rgba(168,216,234,.15);
+  border-radius:20px;padding:2rem 1.5rem;margin:2rem 0;
+  backdrop-filter:blur(10px);
+}
+.message-box p{
+  font-size:1.05rem;line-height:1.8;color:var(--ice);
+  font-weight:300;
+}
+
+/* Footer */
+.footer{
+  margin-top:3rem;padding-top:1.5rem;
+  border-top:1px solid rgba(168,216,234,.15);
+  font-size:.8rem;color:var(--silver);
+}
+.footer a{color:var(--ice);text-decoration:none;transition:color .3s}
+.footer a:hover{color:var(--white)}
+.footer-links{display:flex;justify-content:center;gap:1.5rem;margin:.6rem 0}
+.footer-links a{display:flex;align-items:center;gap:.4rem}
+
+/* Responsive */
+@media(max-width:600px){
+  .page-content{padding:1.5rem 1rem 3rem}
+  .photo-container{width:160px;height:160px}
+  .photo-inner{width:160px;height:160px}
+  .photo-frame{inset:-6px}
+  .info-grid{grid-template-columns:1fr 1fr}
+  .buttons{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+<div id="frost-overlay"></div>
+<div id="aurora"></div>
+<div id="snowflake-container"></div>
+<div id="crystal-container"></div>
+<div id="confetti-container"></div>
+
+<div class="page-content">
+  <h1 id="title">¡Feliz Cumpleaños!</h1>
+  <p class="subtitle">Un día mágico para celebrar</p>
+
+  <div class="photo-container">
+    <div class="photo-frame"></div>
+    <div class="photo-inner" id="photo">
+      <span class="photo-placeholder">❄️</span>
+    </div>
+  </div>
+
+  <div class="info-grid" id="infoGrid"></div>
+
+  <div class="message-box">
+    <p id="message"></p>
+  </div>
+
+  <div class="cake-section">
+    <div class="cake-wrapper">
+      <div class="candles" id="candles"></div>
+      <div class="cake">
+        <div class="cake-layer cake-top"><div class="snow-drip"></div></div>
+        <div class="cake-layer cake-mid"><div class="snow-drip"></div></div>
+        <div class="cake-layer cake-bot"><div class="snow-drip"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button class="btn btn-primary" onclick="celebrate()"><i class="fas fa-snowflake"></i> ¡Celebrar!</button>
+    <button class="btn btn-secondary" onclick="toggleMusic()"><i class="fas fa-music"></i> Música</button>
+    <button class="btn btn-reset" onclick="resetPage()"><i class="fas fa-redo"></i> Reiniciar</button>
+  </div>
+
+  <div class="footer">
+    <div class="footer-links">
+      <a href="https://wa.me/" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      <a href="#"><i class="fas fa-home"></i> Inicio</a>
+    </div>
+    <p>Made by Brayan Ayala</p>
+  </div>
+</div>
+
+<script>
+const CONFIG = {
+  nombre: 'Sofía',
+  foto: '',
+  edad: null,
+  fecha: '',
+  lugar: ''
+};
+
+/* Snowflakes */
+(function createSnowflakes(){
+  const c = document.getElementById('snowflake-container');
+  const chars = ['❄','❅','❆','✦','•'];
+  for(let i = 0; i < 90; i++){
+    const s = document.createElement('div');
+    s.className = 'snowflake';
+    s.textContent = chars[Math.floor(Math.random() * chars.length)];
+    const size = Math.random() * 14 + 6;
+    s.style.left = Math.random() * 100 + '%';
+    s.style.fontSize = size + 'px';
+    s.style.opacity = (Math.random() * .5 + .2).toFixed(2);
+    const dur = Math.random() * 10 + 8;
+    s.style.animationDuration = dur + 's';
+    s.style.animationDelay = (Math.random() * dur) + 's';
+    c.appendChild(s);
+  }
+})();
+
+/* Ice crystals */
+(function createCrystals(){
+  const c = document.getElementById('crystal-container');
+  for(let i = 0; i < 8; i++){
+    const cr = document.createElement('div');
+    cr.className = 'ice-crystal';
+    const size = Math.random() * 40 + 30;
+    cr.style.width = size + 'px';
+    cr.style.height = size + 'px';
+    cr.style.left = Math.random() * 100 + '%';
+    cr.style.top = Math.random() * 100 + '%';
+    cr.style.animationDuration = (Math.random() * 15 + 15) + 's';
+    cr.style.animationDelay = (Math.random() * 5) + 's';
+    c.appendChild(cr);
+  }
+})();
+
+/* Confetti */
+(function createConfetti(){
+  const c = document.getElementById('confetti-container');
+  const colors = ['#fff','#c0c0c0','#a8d8ea','#b8a9c9','#ffd700'];
+  for(let i = 0; i < 50; i++){
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    p.style.setProperty('--drift', (Math.random() * 120 - 60) + 'px');
+    p.style.animationDuration = (Math.random() * 8 + 8) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.width = (Math.random() * 6 + 4) + 'px';
+    p.style.height = (Math.random() * 6 + 4) + 'px';
+    p.style.opacity = (Math.random() * .5 + .3).toFixed(2);
+    c.appendChild(p);
+  }
+})();
+
+/* Populate content */
+(function initPage(){
+  const {nombre, foto, edad, fecha, lugar} = CONFIG;
+
+  if(foto){
+    document.getElementById('photo').innerHTML = '<img src="'+foto+'" alt="'+nombre+'">';
+  }
+
+  let titleText = '¡Feliz Cumpleaños';
+  if(edad !== null) titleText += ', ' + nombre + '!';
+  else titleText += '!';
+  document.getElementById('title').textContent = titleText;
+
+  const infoGrid = document.getElementById('infoGrid');
+  const items = [];
+  items.push({icon:'fa-user',label:'Celebrante',value:nombre});
+  if(edad !== null) items.push({icon:'fa-cake-candles',label:'Edad',value:edad+' años'});
+  if(fecha) items.push({icon:'fa-calendar',label:'Fecha',value:fecha});
+  if(lugar) items.push({icon:'fa-location-dot',label:'Lugar',value:lugar});
+  items.forEach(function(it){
+    const card = document.createElement('div');
+    card.className = 'info-card';
+    card.innerHTML = '<i class="fas '+it.icon+'"></i><div class="label">'+it.label+'</div><div class="value">'+it.value+'</div>';
+    infoGrid.appendChild(card);
+  });
+
+  const msgEl = document.getElementById('message');
+  msgEl.textContent = 'Hoy el mundo se vuelve más brillante con tu presencia. Que este nuevo año de vida esté lleno de momentos mágicos, risas contagiosas y sueños que se hagan realidad. ¡Brilla como la primera estrella del invierno! ✨';
+
+  const candlesEl = document.getElementById('candles');
+  for(let i = 0; i < 5; i++){
+    const candle = document.createElement('div');
+    candle.className = 'candle';
+    candle.innerHTML = '<div class="flame"></div><div class="candle-body"></div>';
+    candlesEl.appendChild(candle);
+  }
+})();
+
+/* Celebrate */
+let flurryActive = false;
+function celebrate(){
+  if(flurryActive) return;
+  flurryActive = true;
+  const c = document.getElementById('confetti-container');
+  const burst = 60;
+  const colors = ['#fff','#c0c0c0','#a8d8ea','#b8a9c9','#ffd700'];
+  for(let i = 0; i < burst; i++){
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.left = (40 + Math.random() * 20) + '%';
+    p.style.top = '40%';
+    p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    p.style.setProperty('--drift', (Math.random() * 300 - 150) + 'px');
+    p.style.animationDuration = (Math.random() * 3 + 2) + 's';
+    p.style.animationDelay = '0s';
+    p.style.width = (Math.random() * 8 + 5) + 'px';
+    p.style.height = (Math.random() * 8 + 5) + 'px';
+    p.style.position = 'fixed';
+    c.appendChild(p);
+  }
+
+  const title = document.getElementById('title');
+  title.style.animation = 'none';
+  void title.offsetWidth;
+  title.style.animation = 'titleShimmer .3s ease-in-out 6 alternate';
+
+  setTimeout(function(){ flurryActive = false; }, 3500);
+}
+
+/* Music (Web Audio) */
+let audioCtx = null;
+let musicPlaying = false;
+let musicNodes = [];
+
+function toggleMusic(){
+  if(musicPlaying){ stopMusic(); return; }
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  musicPlaying = true;
+
+  const melody = [
+    {f:523,d:.3},{f:587,d:.3},{f:659,d:.3},{f:698,d:.3},
+    {f:784,d:.5},{f:659,d:.5},{f:523,d:.3},{f:587,d:.3},
+    {f:659,d:.3},{f:698,d:.3},{f:784,d:.3},{f:880,d:.5},
+    {f:784,d:.5},{f:659,d:.3},{f:523,d:.3},{f:440,d:.3},
+    {f:494,d:.3},{f:523,d:.3},{f:587,d:.3},{f:659,d:.5},
+    {f:523,d:.5},{f:440,d:.3},{f:349,d:.3},{f:392,d:.5},
+    {f:523,d:.5},{f:587,d:.3},{f:523,d:.3},{f:440,d:.5},
+  ];
+  let t = audioCtx.currentTime;
+  melody.forEach(function(n){
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = n.f;
+    gain.gain.setValueAtTime(.08, t);
+    gain.gain.exponentialRampToValueAtTime(.001, t + n.d);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + n.d);
+    musicNodes.push(osc);
+    t += n.d;
+  });
+
+  const loopDuration = melody.reduce(function(s,n){ return s + n.d; }, 0);
+  musicNodes._timer = setTimeout(function(){ if(musicPlaying) toggleMusic(); }, loopDuration * 1000);
+}
+
+function stopMusic(){
+  musicPlaying = false;
+  if(musicNodes._timer) clearTimeout(musicNodes._timer);
+  musicNodes.forEach(function(n){ try{n.stop()}catch(e){} });
+  musicNodes = [];
+}
+
+function resetPage(){
+  stopMusic();
+  location.reload();
+}
+</script>
+</body>
+</html>

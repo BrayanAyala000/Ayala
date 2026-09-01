@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Feliz Cumpleaños - Bajo el Mar!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--ocean-blue:#0077b6;--teal:#00b4d8;--coral:#ff6b6b;
+--seafoam:#90e0ef;--sand:#f4d35e;--deep1:#001220;--deep2:#002855;--deep3:#003d7a;
+}
+body{
+min-height:100vh;font-family:'Inter',sans-serif;color:#e0f7fa;overflow-x:hidden;
+background:linear-gradient(180deg,var(--deep1) 0%,var(--deep2) 40%,var(--deep3) 100%);
+}
+
+/* Water caustics */
+.caustics{
+position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;
+opacity:.06;
+background:
+  radial-gradient(ellipse 120px 80px at 20% 30%,var(--seafoam),transparent),
+  radial-gradient(ellipse 100px 60px at 70% 20%,var(--teal),transparent),
+  radial-gradient(ellipse 80px 100px at 50% 60%,var(--ocean-blue),transparent),
+  radial-gradient(ellipse 140px 70px at 80% 70%,var(--seafoam),transparent);
+animation:causticMove 6s ease-in-out infinite alternate;
+}
+@keyframes causticMove{
+0%{transform:scale(1) translate(0,0)}
+50%{transform:scale(1.15) translate(-20px,15px)}
+100%{transform:scale(1.05) translate(10px,-10px)}
+}
+
+/* Sound waves */
+.sound-waves{
+position:fixed;bottom:0;left:50%;transform:translateX(-50%);pointer-events:none;z-index:0;
+}
+.sound-waves div{
+position:absolute;border:2px solid rgba(0,180,216,.15);border-bottom:none;
+border-radius:50% 50% 0 0;bottom:0;left:50%;transform:translateX(-50%);
+animation:waveExpand 4s ease-out infinite;
+}
+.sound-waves div:nth-child(1){width:100px;height:50px;animation-delay:0s}
+.sound-waves div:nth-child(2){width:180px;height:90px;animation-delay:.8s}
+.sound-waves div:nth-child(3){width:260px;height:130px;animation-delay:1.6s}
+.sound-waves div:nth-child(4){width:340px;height:170px;animation-delay:2.4s}
+.sound-waves div:nth-child(5){width:420px;height:210px;animation-delay:3.2s}
+@keyframes waveExpand{
+0%{opacity:.5;transform:translateX(-50%) scale(.7)}
+100%{opacity:0;transform:translateX(-50%) scale(1.2)}
+}
+
+/* Bubbles */
+.bubbles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden}
+.bubble{
+position:absolute;bottom:-60px;border-radius:50%;
+background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.3),rgba(144,224,239,.15));
+border:1px solid rgba(255,255,255,.2);
+animation:bubbleRise linear infinite;
+}
+@keyframes bubbleRise{
+0%{transform:translateY(0) translateX(0);opacity:.7}
+25%{transform:translateY(-25vh) translateX(12px);opacity:.6}
+50%{transform:translateY(-50vh) translateX(-8px);opacity:.5}
+75%{transform:translateY(-75vh) translateX(10px);opacity:.3}
+100%{transform:translateY(-110vh) translateX(-5px);opacity:0}
+}
+
+/* Fish */
+.fish-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.fish{
+position:absolute;font-size:1.8rem;
+animation:swim linear infinite;
+filter:drop-shadow(0 0 6px rgba(0,180,216,.4));
+}
+@keyframes swim{
+0%{transform:translateX(-80px) scaleX(1)}
+49.9%{transform:translateX(calc(100vw + 80px)) scaleX(1)}
+50%{transform:translateX(calc(100vw + 80px)) scaleX(-1)}
+100%{transform:translateX(-80px) scaleX(-1)}
+}
+
+/* Seaweed */
+.seaweed-container{position:fixed;bottom:0;left:0;width:100%;height:200px;pointer-events:none;z-index:2}
+.seaweed{
+position:absolute;bottom:0;width:30px;border-radius:30px 30px 0 0;
+background:linear-gradient(to top,#005a32,#22c55e);
+transform-origin:bottom center;
+animation:seaweedSway 3s ease-in-out infinite;
+}
+@keyframes seaweedSway{
+0%,100%{transform:rotate(-5deg)}
+50%{transform:rotate(5deg)}
+}
+
+/* Jellyfish */
+.jellyfish-wrap{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.jellyfish{position:absolute;animation:floatJelly 8s ease-in-out infinite}
+.jellyfish-body{
+width:50px;height:35px;border-radius:50% 50% 30% 30%;
+background:radial-gradient(circle at 50% 40%,rgba(255,107,107,.6),rgba(255,107,107,.2));
+border:1px solid rgba(255,107,107,.3);
+box-shadow:0 0 20px rgba(255,107,107,.3);
+position:relative;
+}
+.jelly-tentacle{
+position:absolute;bottom:-25px;width:2px;height:25px;
+background:linear-gradient(to bottom,rgba(255,107,107,.4),transparent);
+border-radius:0 0 2px 2px;
+animation:tentacleWave 2s ease-in-out infinite;
+}
+.jelly-tentacle:nth-child(2){left:10px;animation-delay:.3s;height:20px}
+.jelly-tentacle:nth-child(3){left:18px;animation-delay:.6s;height:28px}
+.jelly-tentacle:nth-child(4){left:26px;animation-delay:.9s;height:22px}
+.jelly-tentacle:nth-child(5){left:35px;animation-delay:1.2s;height:26px}
+@keyframes tentacleWave{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes floatJelly{
+0%,100%{transform:translateY(0) translateX(0)}
+25%{transform:translateY(-30px) translateX(15px)}
+50%{transform:translateY(-10px) translateX(-10px)}
+75%{transform:translateY(-40px) translateX(5px)}
+}
+
+/* Title wave */
+.title-section{
+text-align:center;padding:40px 20px 20px;position:relative;z-index:10;
+}
+.title{
+font-family:'Fredoka One',cursive;font-size:clamp(2rem,6vw,4.5rem);
+background:linear-gradient(135deg,var(--seafoam),var(--teal),var(--sand));
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+filter:drop-shadow(0 2px 8px rgba(0,180,216,.4));
+}
+.title .letter{
+display:inline-block;
+animation:letterBob 2s ease-in-out infinite;
+}
+@keyframes letterBob{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+}
+.subtitle{font-size:1.2rem;color:var(--seafoam);margin-top:8px;font-weight:600}
+
+/* Photo */
+.photo-section{display:flex;justify-content:center;margin:30px 0;position:relative;z-index:10}
+.photo-frame{
+width:180px;height:180px;border-radius:50%;padding:6px;
+background:conic-gradient(var(--coral),var(--sand),var(--coral),var(--sand),var(--coral));
+animation:rotateFrame 8s linear infinite;
+box-shadow:0 0 30px rgba(255,107,107,.4),0 0 60px rgba(0,180,216,.2);
+}
+@keyframes rotateFrame{to{transform:rotate(360deg)}}
+.photo-inner{
+width:100%;height:100%;border-radius:50%;overflow:hidden;
+background:var(--deep2);display:flex;align-items:center;justify-content:center;
+border:3px solid var(--deep1);
+}
+.photo-inner img{width:100%;height:100%;object-fit:cover}
+.photo-inner .emoji{font-size:5rem;line-height:1}
+.photo-name{
+font-family:'Fredoka One',cursive;font-size:2rem;text-align:center;
+color:var(--sand);margin-top:12px;position:relative;z-index:10;
+}
+.photo-details{
+text-align:center;color:var(--seafoam);font-size:1rem;margin-top:6px;
+position:relative;z-index:10;opacity:.85;
+}
+
+/* Cake */
+.cake-section{
+display:flex;justify-content:center;margin:30px 0;position:relative;z-index:10;
+}
+.cake{position:relative;width:200px;height:220px}
+.cake-layer{
+position:absolute;border-radius:12px 12px 8px 8px;
+box-shadow:0 4px 15px rgba(0,0,0,.3);
+}
+.cake-layer-1{
+bottom:0;left:20px;width:160px;height:60px;
+background:linear-gradient(135deg,var(--ocean-blue),#005a9e);
+}
+.cake-layer-2{
+bottom:55px;left:35px;width:130px;height:55px;
+background:linear-gradient(135deg,var(--teal),#0096b7);
+}
+.cake-layer-3{
+bottom:105px;left:50px;width:100px;height:50px;
+background:linear-gradient(135deg,var(--seafoam),var(--teal));
+}
+.cake-deco{
+position:absolute;width:12px;height:12px;border-radius:50%;
+background:var(--coral);box-shadow:0 0 6px rgba(255,107,107,.6);
+}
+
+/* Candles */
+.candles{position:absolute;bottom:150px;left:0;width:100%;display:flex;justify-content:center;gap:16px}
+.candle{
+width:8px;height:35px;border-radius:3px;
+background:linear-gradient(var(--sand),#e6b800);position:relative;
+}
+.candle-flame{
+position:absolute;top:-16px;left:50%;transform:translateX(-50%);
+width:10px;height:16px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+background:radial-gradient(circle at 50% 60%,#fff,var(--sand),var(--coral));
+animation:flicker .4s ease-in-out infinite alternate;
+box-shadow:0 0 15px var(--sand),0 0 30px rgba(244,211,94,.4),0 0 50px rgba(0,180,216,.3);
+}
+@keyframes flicker{
+0%{transform:translateX(-50%) scaleY(1) rotate(-2deg)}
+100%{transform:translateX(-50%) scaleY(1.15) rotate(2deg)}
+}
+
+/* Confetti */
+.confetti-piece{
+position:fixed;top:-20px;width:10px;height:14px;
+animation:confettiFall linear forwards;
+z-index:100;pointer-events:none;border-radius:2px;
+}
+@keyframes confettiFall{
+0%{transform:translateY(0) rotate(0deg);opacity:1}
+100%{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+/* Buttons */
+.buttons{
+display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+margin:30px auto;position:relative;z-index:10;padding:0 20px;
+}
+.btn{
+padding:14px 28px;border:none;border-radius:50px;font-family:'Fredoka One',cursive;
+font-size:1rem;cursor:pointer;transition:all .3s;display:flex;align-items:center;gap:8px;
+box-shadow:0 4px 15px rgba(0,0,0,.3);
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 6px 25px rgba(0,0,0,.4)}
+.btn:active{transform:translateY(0)}
+.btn-celebrate{background:linear-gradient(135deg,var(--coral),#ff8e8e);color:#fff}
+.btn-music{background:linear-gradient(135deg,var(--teal),var(--ocean-blue));color:#fff}
+.btn-reset{background:linear-gradient(135deg,var(--sand),#e6c800);color:var(--deep1)}
+
+/* Footer */
+.footer{
+text-align:center;padding:40px 20px 30px;position:relative;z-index:10;
+color:var(--seafoam);opacity:.8;font-size:.9rem;
+}
+.footer a{
+color:var(--sand);text-decoration:none;margin:0 12px;
+transition:color .3s;font-size:1.3rem;
+}
+.footer a:hover{color:var(--coral)}
+.footer p{margin-top:10px;font-size:.8rem;opacity:.6}
+
+/* Responsive */
+@media(max-width:600px){
+.photo-frame{width:140px;height:140px}
+.photo-inner .emoji{font-size:3.5rem}
+.cake{transform:scale(.8)}
+.buttons{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<div class="caustics"></div>
+<div class="sound-waves"><div></div><div></div><div></div><div></div><div></div></div>
+<div class="bubbles" id="bubbles"></div>
+<div class="fish-container" id="fishContainer"></div>
+<div class="seaweed-container" id="seaweedContainer"></div>
+<div class="jellyfish-wrap" id="jellyContainer"></div>
+
+<div class="title-section">
+  <h1 class="title" id="mainTitle"></h1>
+  <p class="subtitle">Bajo el mar, todos celebran contigo 🌊</p>
+</div>
+
+<div class="photo-section">
+  <div class="photo-frame">
+    <div class="photo-inner" id="photoFrame"></div>
+  </div>
+</div>
+<div class="photo-name" id="photoName"></div>
+<div class="photo-details" id="photoDetails"></div>
+
+<div class="cake-section">
+  <div class="cake">
+    <div class="candles" id="candles"></div>
+    <div class="cake-layer cake-layer-3"></div>
+    <div class="cake-layer cake-layer-2"></div>
+    <div class="cake-layer cake-layer-1"></div>
+    <div class="cake-deco" style="bottom:25px;left:30px"></div>
+    <div class="cake-deco" style="bottom:25px;left:70px"></div>
+    <div class="cake-deco" style="bottom:25px;left:110px"></div>
+    <div class="cake-deco" style="bottom:25px;left:150px"></div>
+    <div class="cake-deco" style="bottom:75px;left:50px;width:10px;height:10px"></div>
+    <div class="cake-deco" style="bottom:75px;left:95px;width:10px;height:10px"></div>
+    <div class="cake-deco" style="bottom:75px;left:140px;width:10px;height:10px"></div>
+    <div class="cake-deco" style="bottom:120px;left:72px;width:8px;height:8px"></div>
+    <div class="cake-deco" style="bottom:120px;left:118px;width:8px;height:8px"></div>
+  </div>
+</div>
+
+<div class="buttons">
+  <button class="btn btn-celebrate" onclick="celebrate()">
+    <i class="fas fa-magic"></i> ¡Celebrar!
+  </button>
+  <button class="btn btn-music" id="musicBtn" onclick="toggleMusic()">
+    <i class="fas fa-music"></i> Música
+  </button>
+  <button class="btn btn-reset" onclick="resetPage()">
+    <i class="fas fa-redo"></i> Reiniciar
+  </button>
+</div>
+
+<div class="footer">
+  <a href="https://wa.me/" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  <a href="/" title="Inicio"><i class="fas fa-home"></i></a>
+  <p>Made by Brayan Ayala</p>
+</div>
+
+<script>
+const CONFIG = {
+  nombre: 'Sofía',
+  foto: '',
+  edad: null,
+  fecha: '',
+  lugar: ''
+};
+
+const OCEAN_COLORS = ['#0077b6','#00b4d8','#ff6b6b','#90e0ef','#f4d35e'];
+const FISH_EMOJIS = ['🐠','🐟','🐡','🦈','🐙','🦑'];
+
+// Title with bobbing letters
+(function(){
+  const title = '¡Feliz Cumpleaños!';
+  const el = document.getElementById('mainTitle');
+  title.split('').forEach((ch,i)=>{
+    const span = document.createElement('span');
+    span.className = 'letter';
+    span.textContent = ch === ' ' ? '\u00A0' : ch;
+    span.style.animationDelay = (i * .12) + 's';
+    el.appendChild(span);
+  });
+})();
+
+// Photo
+(function(){
+  const frame = document.getElementById('photoFrame');
+  if(CONFIG.foto){
+    frame.innerHTML = `<img src="${CONFIG.foto}" alt="${CONFIG.nombre}">`;
+  } else {
+    frame.innerHTML = '<span class="emoji">🐠</span>';
+  }
+})();
+
+// Name & details
+document.getElementById('photoName').textContent = '🎂 ' + CONFIG.nombre;
+(function(){
+  const parts = [];
+  if(CONFIG.edad) parts.push(CONFIG.edad + ' años');
+  if(CONFIG.fecha) parts.push(CONFIG.fecha);
+  if(CONFIG.lugar) parts.push('📍 ' + CONFIG.lugar);
+  if(parts.length) document.getElementById('photoDetails').textContent = parts.join(' • ');
+})();
+
+// Candles
+(function(){
+  const c = document.getElementById('candles');
+  for(let i=0;i<5;i++){
+    const candle = document.createElement('div');
+    candle.className = 'candle';
+    candle.innerHTML = '<div class="candle-flame"></div>';
+    c.appendChild(candle);
+  }
+})();
+
+// Bubbles
+(function(){
+  const box = document.getElementById('bubbles');
+  function makeBubble(){
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const size = 8 + Math.random() * 30;
+    b.style.width = size + 'px';
+    b.style.height = size + 'px';
+    b.style.left = Math.random() * 100 + '%';
+    b.style.animationDuration = (5 + Math.random() * 8) + 's';
+    b.style.animationDelay = Math.random() * 4 + 's';
+    box.appendChild(b);
+    setTimeout(()=>b.remove(), (13000 + 4000));
+  }
+  for(let i=0;i<25;i++) setTimeout(makeBubble, i*300);
+  setInterval(makeBubble, 600);
+})();
+
+// Fish
+(function(){
+  const box = document.getElementById('fishContainer');
+  function addFish(){
+    const f = document.createElement('div');
+    f.className = 'fish';
+    f.textContent = FISH_EMOJIS[Math.floor(Math.random()*FISH_EMOJIS.length)];
+    f.style.top = (10 + Math.random()*70) + '%';
+    f.style.animationDuration = (10 + Math.random()*15) + 's';
+    f.style.animationDelay = Math.random()*5 + 's';
+    f.style.fontSize = (1.2 + Math.random()*1.5) + 'rem';
+    box.appendChild(f);
+  }
+  for(let i=0;i<5;i++) addFish();
+})();
+
+// Seaweed
+(function(){
+  const box = document.getElementById('seaweedContainer');
+  const positions = [0,4,10,18,82,90,96,100];
+  positions.forEach((p,i)=>{
+    const s = document.createElement('div');
+    s.className = 'seaweed';
+    s.style.left = p + '%';
+    s.style.height = (60 + Math.random()*100) + 'px';
+    s.style.animationDelay = (i * .4) + 's';
+    s.style.opacity = .6 + Math.random()*.4;
+    box.appendChild(s);
+  });
+})();
+
+// Jellyfish
+(function(){
+  const box = document.getElementById('jellyContainer');
+  [{x:15,y:20},{x:75,y:45},{x:50,y:15}].forEach((pos,i)=>{
+    const j = document.createElement('div');
+    j.className = 'jellyfish';
+    j.style.left = pos.x + '%';
+    j.style.top = pos.y + '%';
+    j.style.animationDelay = (i*2.5) + 's';
+    j.innerHTML = `<div class="jellyfish-body">
+      <div class="jelly-tentacle" style="left:4px"></div>
+      <div class="jelly-tentacle"></div>
+      <div class="jelly-tentacle"></div>
+      <div class="jelly-tentacle"></div>
+      <div class="jelly-tentacle"></div>
+    </div>`;
+    box.appendChild(j);
+  });
+})();
+
+// Confetti
+function spawnConfetti(count){
+  for(let i=0;i<count;i++){
+    setTimeout(()=>{
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.left = Math.random()*100 + '%';
+      c.style.background = OCEAN_COLORS[Math.floor(Math.random()*OCEAN_COLORS.length)];
+      c.style.animationDuration = (2.5 + Math.random()*2.5) + 's';
+      c.style.width = (6 + Math.random()*8) + 'px';
+      c.style.height = (8 + Math.random()*12) + 'px';
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(), 6000);
+    }, i * 80);
+  }
+}
+
+function celebrate(){
+  spawnConfetti(80);
+  // Bubble explosion
+  const box = document.getElementById('bubbles');
+  for(let i=0;i<40;i++){
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const size = 10 + Math.random()*35;
+    b.style.width = size + 'px';
+    b.style.height = size + 'px';
+    b.style.left = (40 + Math.random()*20) + '%';
+    b.style.bottom = '30%';
+    b.style.animationDuration = (2 + Math.random()*4) + 's';
+    b.style.background = `radial-gradient(circle at 30% 30%,rgba(255,255,255,.5),${OCEAN_COLORS[Math.floor(Math.random()*OCEAN_COLORS.length)]}44)`;
+    box.appendChild(b);
+    setTimeout(()=>b.remove(), 6500);
+  }
+}
+
+// Web Audio music
+let audioCtx, musicPlaying = false, musicInterval;
+function toggleMusic(){
+  if(musicPlaying){stopMusic();return}
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  musicPlaying = true;
+  document.getElementById('musicBtn').innerHTML = '<i class="fas fa-stop"></i> Pausar';
+  playMelody();
+}
+
+const MELODY = [
+  523.25,587.33,659.25,698.46,783.99,698.46,659.25,587.33,
+  523.25,659.25,783.99,659.25,523.25,587.33,523.25,0,
+  587.33,659.25,783.99,880,783.99,659.25,587.33,523.25,
+  440,523.25,587.33,523.25,440,0,0,0
+];
+let noteIdx = 0;
+
+function playMelody(){
+  if(!musicPlaying) return;
+  const freq = MELODY[noteIdx % MELODY.length];
+  if(freq > 0){
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(.15, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + .35);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + .35);
+    // Harmony
+    const osc2 = audioCtx.createOscillator();
+    const gain2 = audioCtx.createGain();
+    osc2.type = 'triangle';
+    osc2.frequency.value = freq * 0.5;
+    gain2.gain.setValueAtTime(.08, audioCtx.currentTime);
+    gain2.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + .35);
+    osc2.connect(gain2);
+    gain2.connect(audioCtx.destination);
+    osc2.start();
+    osc2.stop(audioCtx.currentTime + .35);
+  }
+  noteIdx++;
+  musicInterval = setTimeout(playMelody, 320);
+}
+
+function stopMusic(){
+  musicPlaying = false;
+  clearTimeout(musicInterval);
+  document.getElementById('musicBtn').innerHTML = '<i class="fas fa-music"></i> Música';
+}
+
+function resetPage(){
+  stopMusic();
+  noteIdx = 0;
+  document.querySelectorAll('.confetti-piece').forEach(c=>c.remove());
+}
+</script>
+</body>
+</html>

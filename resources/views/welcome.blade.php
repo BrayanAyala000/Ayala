@@ -80,7 +80,7 @@
     .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 30px; }
     .project-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; overflow: hidden; transition: all 0.3s; }
     .project-card:hover { transform: translateY(-5px); border-color: rgba(0,255,136,0.3); }
-    .project-img { width: 100%; height: 180px; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+    .project-img { position: relative; width: 100%; height: 180px; background: #0f0f14; display: flex; align-items: center; justify-content: center; font-size: 3rem; overflow: hidden; }
     .project-info { padding: 20px; }
     .project-info h3 { font-size: 1rem; margin-bottom: 8px; }
     .project-info p { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-bottom: 12px; }
@@ -424,10 +424,27 @@
     // ============ PROYECTOS CON DOMParser ============
     const proyectosRaw = @json($proyectos);
 
+    // Proyectos fijos (siempre visibles)
+    const proyectosExtra = [
+      { titulo: 'Invitaciones de Cumpleaños', descripcion: 'Colección de 11 temas interactivos: Coca-Cola, Galaxia, Universo, Neón, Tropical, Superhéroe, Bajo el Mar, Invierno, Retro, Fuego y Clásico.', tecnologias: 'HTML,CSS,JavaScript', url: '/cumpleanos/' },
+      { titulo: '🎂 Cumpleaños Clásico', descripcion: 'Pastel con velas que se soplan, confeti, globos flotantes y música.', tecnologias: 'HTML,CSS,JavaScript', url: '/cumpleanos/index.html' },
+      { titulo: '🥤 Cumpleaños Coca-Cola', descripcion: 'Temática refresco clásico con burbujas animadas y colores rojo vibrante.', tecnologias: 'HTML,CSS,JavaScript', url: '/cumpleanos/coca-cola.html' },
+      { titulo: '🌌 Cumpleaños Galaxia', descripcion: 'Estrellas, nebulosas, planeta Saturno y cielo estrellado animado.', tecnologias: 'HTML,CSS,JavaScript', url: '/cumpleanos/galaxia.html' },
+      { titulo: '🌟 Cumpleaños Universo', descripcion: 'Cosmos profundo con estrellas fugaces, galaxia espiral y anillos orbitales.', tecnologias: 'HTML,CSS,JavaScript', url: '/cumpleanos/universo.html' },
+      { titulo: '⚡ Cumpleaños Neón Party', descripcion: 'Colores neón brillantes, grid Tron, efecto flickering y arcade.', tecnologias: 'HTML,CSS,JavaScript', url: '/cumpleanos/neon.html' },
+      { titulo: '🌴 Cumpleaños Tropical', descripcion: 'Atardecer, palmeras, olas del océano y elementos flotantes de playa.', tecnologias: 'HTML,CSS,JavaScript', url: '/cumpleanos/tropical.html' },
+      { titulo: '🦸 Cumpleaños Superhéroe', descripcion: 'Estilo cómic con speech bubbles, capa animada y colores vibrantes.', tecnologias: 'HTML,CSS,JavaScript', url: '/cumpleanos/superheroe.html' },
+      { titulo: '🐠 Cumpleaños Bajo el Mar', descripcion: 'Océano profundo con peces, medusas, corales y burbujas animadas.', tecnologias: 'HTML,CSS,JavaScript', url: '/cumpleanos/bajo-el-mar.html' },
+      { titulo: '❄️ Cumpleaños Invierno', descripcion: 'Nieve cayendo, aurora boreal, cristales de hielo y efecto escarcha.', tecnologias: 'HTML,CSS,JavaScript', url: '/cumpleanos/invierno.html' },
+      { titulo: '😎 Cumpleaños Retro', descripcion: 'Estilo 80s synthwave con grid perspectiva, sol retro y neón.', tecnologias: 'HTML,CSS,JavaScript', url: '/cumpleanos/retro.html' },
+      { titulo: '🔥 Cumpleaños Hollywood', descripcion: 'Lujo dorado, alfombra roja, focos y llamas animadas.', tecnologias: 'HTML,CSS,JavaScript', url: '/cumpleanos/fuego.html' },
+    ];
+
     function renderProjects(data) {
+      const all = [...proyectosExtra, ...data];
       const parser = new DOMParser();
       const grid = document.getElementById('projectsGrid');
-      if (data.length === 0) {
+      if (all.length === 0) {
         const doc = parser.parseFromString(
           '<div style="text-align:center;color:rgba(255,255,255,0.3);grid-column:1/-1;padding:40px;">Agrega proyectos desde el <a href="/admin" style="color:#00ff88;">panel de admin</a>.</div>',
           'text/html'
@@ -437,11 +454,20 @@
         document.getElementById('stat-proyectos').textContent = invitaciones.length;
         return;
       }
-      document.getElementById('stat-proyectos').textContent = data.length + invitaciones.length;
-      const html = data.map(p => `
+      document.getElementById('stat-proyectos').textContent = all.length + invitaciones.length;
+      const html = all.map(p => {
+        let slug = '';
+        if (p.url) slug = p.url.replace(/^\/|\/$/g, '').split('/').pop();
+        const shot = slug ? '/screenshots/' + slug + '.png' : null;
+        return `
         <div class="project-card">
           <div class="project-img">
-            ${p.imagen ? '<img src="/storage/' + p.imagen + '" style="width:100%;height:100%;object-fit:cover;">' : '🚀'}
+            ${p.imagen
+              ? '<img src="/storage/' + p.imagen + '" style="width:100%;height:100%;object-fit:cover;" loading="lazy">'
+              : (shot
+                ? '<img src="' + shot + '" style="width:100%;height:100%;object-fit:cover;" loading="lazy">'
+                : '<span style="font-size:2.4rem;font-weight:900;background:linear-gradient(135deg,#00ff88,#00ccff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">' + (p.titulo || '?').charAt(0).toUpperCase() + '</span>')
+            }
           </div>
           <div class="project-info">
             <h3>${p.titulo}</h3>
@@ -452,7 +478,7 @@
             ${p.url ? '<a href="' + p.url + '" target="_blank" class="btn btn-outline" style="margin-top:12px;font-size:0.75rem;padding:8px 16px;"><i class="fas fa-external-link-alt"></i> Ver</a>' : ''}
           </div>
         </div>
-      `).join('');
+      `}).join('');
       const doc = parser.parseFromString(html, 'text/html');
       grid.innerHTML = '';
       Array.from(doc.body.children).forEach(el => grid.appendChild(document.importNode(el, true)));

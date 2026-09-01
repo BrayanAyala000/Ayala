@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños - Tropical</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--orange:#ff6b35;--pink:#ff1493;--turquoise:#40e0d0;--yellow:#ffd700;--green:#228b22;--sand:#deb887}
+body{min-height:100vh;background:linear-gradient(180deg,#ff6b35 0%,#ff1493 45%,#1e90ff 100%);font-family:'Inter',sans-serif;overflow-x:hidden;color:#fff;position:relative}
+h1,h2,h3,.title-text{font-family:'Lobster',cursive}
+.page-wrapper{display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:20px 10px 180px;position:relative;z-index:1}
+
+/* SUN */
+.sun{position:fixed;top:-40px;right:-40px;width:160px;height:160px;background:radial-gradient(circle,#fff7ae,#ffd700,#ffaa00);border-radius:50%;box-shadow:0 0 60px 30px rgba(255,215,0,.45),0 0 120px 60px rgba(255,165,0,.2);z-index:0;animation:sunPulse 4s ease-in-out infinite}
+.sun::before,.sun::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%}
+.sun::before{width:220px;height:220px;background:repeating-conic-gradient(rgba(255,215,0,.18) 0deg 10deg,transparent 10deg 20deg);animation:spin 30s linear infinite}
+.sun::after{width:180px;height:180px;background:repeating-conic-gradient(rgba(255,255,255,.12) 0deg 5deg,transparent 5deg 10deg);animation:spin 20s linear infinite reverse}
+@keyframes sunPulse{0%,100%{box-shadow:0 0 60px 30px rgba(255,215,0,.45),0 0 120px 60px rgba(255,165,0,.2)}50%{box-shadow:0 0 80px 40px rgba(255,215,0,.55),0 0 160px 80px rgba(255,165,0,.3)}}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+/* TITLE */
+.title{font-size:clamp(2.2rem,7vw,4.5rem);text-align:center;margin-top:20px;margin-bottom:10px;background:linear-gradient(135deg,var(--yellow),var(--orange),var(--pink),var(--turquoise));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(2px 4px 6px rgba(0,0,0,.3));animation:titleFloat 3s ease-in-out infinite}
+@keyframes titleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.subtitle{font-size:clamp(1rem,3vw,1.6rem);text-align:center;margin-bottom:20px;opacity:.9}
+
+/* PHOTO */
+.photo-frame{position:relative;width:220px;height:220px;margin:10px auto 30px}
+.photo-frame .palm-deco{position:absolute;font-size:40px;z-index:2;filter:drop-shadow(1px 2px 3px rgba(0,0,0,.3))}
+.palm-deco.top-left{top:-12px;left:-18px;transform:rotate(-30deg);animation:decoSway 4s ease-in-out infinite}
+.palm-deco.top-right{top:-12px;right:-18px;transform:rotate(30deg) scaleX(-1);animation:decoSway 4s ease-in-out infinite .5s}
+.palm-deco.bot-left{bottom:-8px;left:-10px;transform:rotate(20deg);animation:decoSway 4s ease-in-out infinite 1s}
+.palm-deco.bot-right{bottom:-8px;right:-10px;transform:rotate(-20deg) scaleX(-1);animation:decoSway 4s ease-in-out infinite 1.5s}
+@keyframes decoSway{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(-20deg)}}
+.palm-deco.top-right{animation-name:decoSwayR}
+.palm-deco.bot-left{animation-name:decoSwayBL}
+.palm-deco.bot-right{animation-name:decoSwayBR}
+@keyframes decoSwayR{0%,100%{transform:rotate(30deg) scaleX(-1)}50%{transform:rotate(20deg) scaleX(-1)}}
+@keyframes decoSwayBL{0%,100%{transform:rotate(20deg)}50%{transform:rotate(12deg)}}
+@keyframes decoSwayBR{0%,100%{transform:rotate(-20deg) scaleX(-1)}50%{transform:rotate(-12deg) scaleX(-1)}}
+.photo-circle{width:200px;height:200px;border-radius:50%;border:6px solid var(--sand);box-shadow:0 0 20px rgba(222,184,135,.5),inset 0 0 30px rgba(0,0,0,.15);overflow:hidden;margin:10px auto;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);backdrop-filter:blur(4px)}
+.photo-circle img{width:100%;height:100%;object-fit:cover}
+.photo-circle .placeholder{font-size:80px;line-height:1}
+
+/* PALM TREES */
+.palm-tree{position:fixed;bottom:100px;z-index:2;transform-origin:bottom center}
+.palm-tree.left{left:-10px}.palm-tree.right{right:-10px}
+.palm-trunk{width:18px;height:140px;background:linear-gradient(90deg,#5a3a1a,#8B5E3C,#5a3a1a);border-radius:8px;margin:0 auto;position:relative}
+.palm-trunk::before{content:'';position:absolute;top:0;left:-3px;width:24px;height:100%;background:repeating-linear-gradient(0deg,transparent 0px,transparent 12px,rgba(0,0,0,.12) 12px,rgba(0,0,0,.12) 14px);border-radius:8px}
+.palm-leaves{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:120px;height:80px}
+.palm-leaf{position:absolute;bottom:0;left:50%;width:70px;height:14px;background:var(--green);border-radius:50% 50% 0 0;transform-origin:left center}
+.palm-leaf:nth-child(1){transform:rotate(-10deg);animation:leafSway 5s ease-in-out infinite}
+.palm-leaf:nth-child(2){transform:rotate(15deg);animation:leafSway 5s ease-in-out infinite .4s}
+.palm-leaf:nth-child(3){transform:rotate(40deg);animation:leafSway 5s ease-in-out infinite .8s}
+.palm-leaf:nth-child(4){transform:rotate(65deg);animation:leafSway 5s ease-in-out infinite 1.2s}
+.palm-leaf:nth-child(5){transform:rotate(-35deg);animation:leafSway2 5s ease-in-out infinite .3s}
+.palm-leaf:nth-child(6){transform:rotate(-60deg);animation:leafSway2 5s ease-in-out infinite .7s}
+.palm-tree.right .palm-leaf{transform-origin:right center;border-radius:50% 50% 0 0}
+.palm-tree.right .palm-leaf:nth-child(1){transform:rotate(10deg);animation:leafSwayR 5s ease-in-out infinite}
+.palm-tree.right .palm-leaf:nth-child(2){transform:rotate(-15deg);animation:leafSwayR 5s ease-in-out infinite .4s}
+.palm-tree.right .palm-leaf:nth-child(3){transform:rotate(-40deg);animation:leafSwayR 5s ease-in-out infinite .8s}
+.palm-tree.right .palm-leaf:nth-child(4){transform:rotate(-65deg);animation:leafSwayR 5s ease-in-out infinite 1.2s}
+.palm-tree.right .palm-leaf:nth-child(5){transform:rotate(35deg);animation:leafSwayR2 5s ease-in-out infinite .3s}
+.palm-tree.right .palm-leaf:nth-child(6){transform:rotate(60deg);animation:leafSwayR2 5s ease-in-out infinite .7s}
+@keyframes leafSway{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(-20deg)}}
+@keyframes leafSway2{0%,100%{transform:rotate(-35deg)}50%{transform:rotate(-45deg)}}
+@keyframes leafSwayR{0%,100%{transform:rotate(10deg)}50%{transform:rotate(20deg)}}
+@keyframes leafSwayR2{0%,100%{transform:rotate(35deg)}50%{transform:rotate(45deg)}}
+
+/* FLOATING ELEMENTS */
+.floating-elements{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden}
+.floater{position:absolute;font-size:28px;animation:floatDrift linear infinite;opacity:.7}
+@keyframes floatDrift{0%{transform:translateY(110vh) rotate(0deg)}100%{transform:translateY(-20vh) rotate(360deg)}}
+
+/* CAKE */
+.cake-section{margin:20px 0;text-align:center;position:relative}
+.cake-container{display:inline-block;position:relative}
+.cake{position:relative;width:180px;margin:0 auto}
+.cake-layer{width:100%;border-radius:12px;position:relative;margin:0 auto}
+.layer-bottom{height:55px;background:linear-gradient(180deg,#ff8c42,#ff6b35);box-shadow:0 4px 15px rgba(255,107,53,.4)}
+.layer-mid{height:45px;background:linear-gradient(180deg,#ff69b4,#ff1493);width:85%;margin:2px auto;border-radius:10px;box-shadow:0 3px 12px rgba(255,20,147,.3)}
+.layer-top{height:38px;background:linear-gradient(180deg,#ffe066,#ffd700);width:70%;margin:2px auto;border-radius:8px;box-shadow:0 3px 12px rgba(255,215,0,.3)}
+.cake-frosting{position:absolute;width:100%;top:-6px;height:12px;border-radius:0 0 20px 20px}
+.layer-bottom .cake-frosting{background:var(--yellow);left:0}.layer-mid .cake-frosting{background:var(--turquoise);left:0}.layer-top .cake-frosting{background:var(--pink);left:0}
+.fruit-deco{position:absolute;font-size:16px;z-index:2}
+.cake-fruits{position:relative;width:100%;height:0}
+
+/* CANDLES */
+.candles{display:flex;justify-content:center;gap:14px;margin-top:-12px;position:relative;z-index:3}
+.candle{display:flex;flex-direction:column;align-items:center}
+.candle-body{width:10px;height:32px;background:linear-gradient(90deg,#fff5cc,#ffd700,#fff5cc);border-radius:3px 3px 0 0;position:relative}
+.candle-stripe{position:absolute;width:100%;height:4px;background:var(--orange);top:8px;opacity:.5}
+.flame-wrapper{position:relative;width:20px;height:28px;margin-bottom:-2px}
+.flame{width:12px;height:20px;background:radial-gradient(ellipse at bottom,#fff 0%,#ffe066 30%,#ff8c00 60%,#ff4500 100%);border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;margin:0 auto;animation:flicker .3s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px rgba(255,140,0,.8))}
+.flame::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:6px;height:10px;background:rgba(255,255,200,.6);border-radius:50%}
+@keyframes flicker{0%{transform:scaleX(1) scaleY(1) rotate(-2deg)}25%{transform:scaleX(.92) scaleY(1.04) rotate(1deg)}50%{transform:scaleX(1.04) scaleY(.96) rotate(-1deg)}75%{transform:scaleX(.96) scaleY(1.02) rotate(2deg)}100%{transform:scaleX(1) scaleY(.98) rotate(-1deg)}}
+
+/* BUTTONS */
+.buttons{display:flex;gap:12px;margin:25px 0;flex-wrap:wrap;justify-content:center}
+.btn{padding:12px 28px;border:none;border-radius:50px;font-family:'Inter',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .25s ease;box-shadow:0 4px 15px rgba(0,0,0,.2)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 6px 25px rgba(0,0,0,.3)}
+.btn:active{transform:translateY(0)}
+.btn-celebrate{background:linear-gradient(135deg,var(--orange),var(--pink));color:#fff}
+.btn-music{background:linear-gradient(135deg,var(--turquoise),#00bfff);color:#fff}
+.btn-reset{background:linear-gradient(135deg,var(--green),#2e8b57);color:#fff}
+
+/* CONFETTI */
+.confetti-piece{position:fixed;width:10px;height:10px;z-index:999;animation:confettiFall linear forwards;pointer-events:none}
+@keyframes confettiFall{0%{opacity:1;transform:translateY(-20vh) rotate(0deg)}100%{opacity:0;transform:translateY(110vh) rotate(720deg)}}
+
+/* OCEAN WAVES */
+.ocean{position:fixed;bottom:0;left:0;width:100%;height:120px;z-index:0;overflow:hidden}
+.wave{position:absolute;bottom:0;width:200%;height:100%;background-repeat:repeat-x}
+.wave-1{animation:waveFlow 7s linear infinite;opacity:.6;background:linear-gradient(180deg,rgba(30,144,255,.5),rgba(30,144,255,.8));clip-path:polygon(0% 60%,2% 55%,4% 52%,6% 50%,8% 48%,10% 50%,12% 54%,14% 58%,16% 55%,18% 50%,20% 46%,22% 44%,24% 46%,26% 50%,28% 55%,30% 58%,32% 55%,34% 50%,36% 46%,38% 44%,40% 46%,42% 50%,44% 55%,46% 58%,48% 55%,50% 50%,52% 46%,54% 44%,56% 46%,58% 50%,60% 55%,62% 58%,64% 55%,66% 50%,68% 46%,70% 44%,72% 46%,74% 50%,76% 55%,78% 58%,80% 55%,82% 50%,84% 46%,86% 44%,88% 46%,90% 50%,92% 55%,94% 58%,96% 55%,98% 50%,100% 46%,100% 100%,0% 100%)}
+.wave-2{animation:waveFlow 11s linear infinite reverse;opacity:.45;background:linear-gradient(180deg,rgba(64,224,208,.5),rgba(64,224,208,.7));clip-path:polygon(0% 50%,3% 46%,6% 44%,9% 46%,12% 50%,15% 55%,18% 52%,21% 48%,24% 44%,27% 42%,30% 44%,33% 48%,36% 52%,39% 55%,42% 52%,45% 48%,48% 44%,51% 42%,54% 44%,57% 48%,60% 52%,63% 55%,66% 52%,69% 48%,72% 44%,75% 42%,78% 44%,81% 48%,84% 52%,87% 55%,90% 52%,93% 48%,96% 44%,100% 46%,100% 100%,0% 100%)}
+.wave-3{animation:waveFlow 14s linear infinite;opacity:.35;background:linear-gradient(180deg,rgba(255,107,53,.4),rgba(255,20,147,.5));clip-path:polygon(0% 45%,4% 42%,8% 44%,12% 48%,16% 52%,20% 50%,24% 46%,28% 42%,32% 40%,36% 42%,40% 46%,44% 50%,48% 52%,52% 50%,56% 46%,60% 42%,64% 40%,68% 42%,72% 46%,76% 50%,80% 52%,84% 50%,88% 46%,92% 42%,96% 44%,100% 46%,100% 100%,0% 100%)}
+@keyframes waveFlow{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* FOOTER */
+.footer{text-align:center;padding:20px;position:relative;z-index:5;margin-top:20px;background:rgba(0,0,0,.15);border-radius:20px;backdrop-filter:blur(6px);width:100%;max-width:500px}
+.footer p{margin:8px 0;font-size:.9rem}
+.footer a{color:var(--yellow);text-decoration:none;font-weight:600;transition:color .2s}
+.footer a:hover{color:#fff}
+.footer .made-by{font-size:.85rem;opacity:.8}
+.social-links{display:flex;justify-content:center;gap:16px;margin-top:10px}
+.social-links a{font-size:1.6rem;color:#fff;transition:transform .2s,color .2s}
+.social-links a:hover{transform:scale(1.2);color:var(--yellow)}
+
+/* DETAILS */
+.birthday-details{text-align:center;margin:15px 0;font-size:1.1rem;line-height:1.8}
+.birthday-details span{display:inline-block;margin:2px 8px;padding:4px 14px;background:rgba(255,255,255,.12);border-radius:20px;backdrop-filter:blur(4px)}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .palm-tree .palm-trunk{height:100px}
+  .palm-tree .palm-leaves{width:90px}
+  .palm-leaf{width:55px;height:11px}
+  .photo-circle{width:160px;height:160px}
+  .photo-frame{width:180px;height:180px}
+  .cake{width:140px}
+  .layer-bottom{height:44px}.layer-mid{height:36px;width:82%}.layer-top{height:30px;width:65%}
+  .buttons{gap:8px}
+  .btn{padding:10px 20px;font-size:.9rem}
+}
+</style>
+</head>
+<body>
+
+<!-- SUN -->
+<div class="sun"></div>
+
+<!-- PALM TREES -->
+<div class="palm-tree left">
+  <div class="palm-leaves">
+    <div class="palm-leaf"></div><div class="palm-leaf"></div><div class="palm-leaf"></div>
+    <div class="palm-leaf"></div><div class="palm-leaf"></div><div class="palm-leaf"></div>
+  </div>
+  <div class="palm-trunk"></div>
+</div>
+<div class="palm-tree right">
+  <div class="palm-leaves">
+    <div class="palm-leaf"></div><div class="palm-leaf"></div><div class="palm-leaf"></div>
+    <div class="palm-leaf"></div><div class="palm-leaf"></div><div class="palm-leaf"></div>
+  </div>
+  <div class="palm-trunk"></div>
+</div>
+
+<!-- FLOATING ELEMENTS -->
+<div class="floating-elements" id="floatingElements"></div>
+
+<!-- CONTENT -->
+<div class="page-wrapper">
+  <h1 class="title">¡Feliz Cumpleaños!</h1>
+  <p class="subtitle" id="subtitleText"></p>
+
+  <!-- PHOTO -->
+  <div class="photo-frame">
+    <span class="palm-deco top-left">🌿</span>
+    <span class="palm-deco top-right">🌿</span>
+    <span class="palm-deco bot-left">🌿</span>
+    <span class="palm-deco bot-right">🌿</span>
+    <div class="photo-circle" id="photoCircle"></div>
+  </div>
+
+  <!-- DETAILS -->
+  <div class="birthday-details" id="birthdayDetails"></div>
+
+  <!-- CAKE -->
+  <div class="cake-section">
+    <div class="cake-container">
+      <div class="candles" id="candles"></div>
+      <div class="cake">
+        <div class="cake-layer layer-top"><div class="cake-frosting"></div></div>
+        <div class="cake-layer layer-mid"><div class="cake-frosting"></div></div>
+        <div class="cake-layer layer-bottom"><div class="cake-frosting"></div></div>
+      </div>
+      <div style="position:relative;width:180px;margin:0 auto">
+        <span class="fruit-deco" style="left:8px;top:-140px">🥭</span>
+        <span class="fruit-deco" style="right:8px;top:-130px">🍓</span>
+        <span class="fruit-deco" style="left:30px;top:-90px">🍑</span>
+        <span class="fruit-deco" style="right:25px;top:-82px">🍒</span>
+        <span class="fruit-deco" style="left:60px;top:-155px">🍍</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUTTONS -->
+  <div class="buttons">
+    <button class="btn btn-celebrate" id="btnCelebrate" onclick="triggerConfetti()"><i class="fas fa-party-horn"></i> ¡Celebrar!</button>
+    <button class="btn btn-music" id="btnMusic" onclick="toggleMusic()"><i class="fas fa-music"></i> Música</button>
+    <button class="btn btn-reset" onclick="resetPage()"><i class="fas fa-redo"></i> Reiniciar</button>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>Made by <strong>Brayan Ayala</strong></p>
+    <div class="social-links">
+      <a href="https://wa.me/" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://brayanayala.com" target="_blank" title="Sitio Web"><i class="fas fa-home"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- OCEAN WAVES -->
+<div class="ocean">
+  <div class="wave wave-1"></div>
+  <div class="wave wave-2"></div>
+  <div class="wave wave-3"></div>
+</div>
+
+<script>
+const CONFIG = {
+  nombre: 'Sofía',
+  foto: '',
+  edad: null,
+  fecha: '',
+  lugar: ''
+};
+
+const FLOATER_ITEMS = ['🐚','⭐','🥥','🐚','⭐','🌊','🐠','🌺','🪸','🐚'];
+const CONFETTI_COLORS = ['#ff6b35','#ff1493','#40e0d0','#ffd700','#ff8c42','#ff69b4'];
+
+// --- Init ---
+function init() {
+  renderSubtitle();
+  renderPhoto();
+  renderDetails();
+  renderCandles();
+  spawnFloaters();
+}
+
+function renderSubtitle() {
+  const el = document.getElementById('subtitleText');
+  el.textContent = CONFIG.nombre ? `¡Celebremos el día de ${CONFIG.nombre}! 🌴` : '¡Celebremos este día especial! 🌴';
+}
+
+function renderPhoto() {
+  const el = document.getElementById('photoCircle');
+  if (CONFIG.foto) {
+    el.innerHTML = '<img src="' + CONFIG.foto + '" alt="Foto de ' + (CONFIG.nombre || 'cumpleañero') + '">';
+  } else {
+    el.innerHTML = '<span class="placeholder">🌴</span>';
+  }
+}
+
+function renderDetails() {
+  const el = document.getElementById('birthdayDetails');
+  let html = '';
+  if (CONFIG.nombre) html += `<span>🎂 ${CONFIG.nombre}</span>`;
+  if (CONFIG.edad) html += `<span>🎈 ${CONFIG.edad} años</span>`;
+  if (CONFIG.fecha) html += `<span>📅 ${CONFIG.fecha}</span>`;
+  if (CONFIG.lugar) html += `<span>📍 ${CONFIG.lugar}</span>`;
+  el.innerHTML = html;
+}
+
+function renderCandles() {
+  const container = document.getElementById('candles');
+  const count = 5;
+  let html = '';
+  for (let i = 0; i < count; i++) {
+    const delay = (Math.random() * 0.4).toFixed(2);
+    html += `<div class="candle">
+      <div class="flame-wrapper"><div class="flame" style="animation-delay:${delay}s"></div></div>
+      <div class="candle-body"><div class="candle-stripe"></div></div>
+    </div>`;
+  }
+  container.innerHTML = html;
+}
+
+// --- Floaters ---
+function spawnFloaters() {
+  const container = document.getElementById('floatingElements');
+  for (let i = 0; i < 12; i++) {
+    const el = document.createElement('div');
+    el.className = 'floater';
+    el.textContent = FLOATER_ITEMS[i % FLOATER_ITEMS.length];
+    el.style.left = Math.random() * 100 + '%';
+    el.style.fontSize = (20 + Math.random() * 20) + 'px';
+    el.style.opacity = 0.4 + Math.random() * 0.4;
+    const dur = 12 + Math.random() * 18;
+    el.style.animationDuration = dur + 's';
+    el.style.animationDelay = (-Math.random() * dur) + 's';
+    container.appendChild(el);
+  }
+}
+
+// --- Confetti ---
+function triggerConfetti() {
+  const count = 80;
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.top = '-20px';
+      piece.style.background = CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      piece.style.width = (6 + Math.random() * 8) + 'px';
+      piece.style.height = (6 + Math.random() * 8) + 'px';
+      const dur = 2 + Math.random() * 2;
+      piece.style.animationDuration = dur + 's';
+      piece.style.animationDelay = '0s';
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), dur * 1000 + 100);
+    }, i * 30);
+  }
+}
+
+// --- Music (Web Audio API) ---
+let audioCtx = null;
+let musicPlaying = false;
+let musicInterval = null;
+let masterGain = null;
+
+function toggleMusic() {
+  if (musicPlaying) {
+    stopMusic();
+  } else {
+    startMusic();
+  }
+}
+
+function startMusic() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.3;
+    masterGain.connect(audioCtx.destination);
+  }
+  musicPlaying = true;
+  document.getElementById('btnMusic').innerHTML = '<i class="fas fa-stop"></i> Música';
+  playTropicalLoop();
+}
+
+function stopMusic() {
+  musicPlaying = false;
+  document.getElementById('btnMusic').innerHTML = '<i class="fas fa-music"></i> Música';
+  if (musicInterval) { clearTimeout(musicInterval); musicInterval = null; }
+}
+
+function playTropicalLoop() {
+  if (!musicPlaying) return;
+  const notes = [523.25,587.33,659.25,698.46,783.99,659.25,523.25,440.00];
+  const rhythm = [0.25,0.25,0.25,0.5,0.25,0.25,0.25,0.5];
+  let time = audioCtx.currentTime;
+  notes.forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const noteGain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    noteGain.gain.setValueAtTime(0, time);
+    noteGain.gain.linearRampToValueAtTime(0.25, time + 0.02);
+    noteGain.gain.linearRampToValueAtTime(0, time + rhythm[i] * 0.9);
+    osc.connect(noteGain);
+    noteGain.connect(masterGain);
+    osc.start(time);
+    osc.stop(time + rhythm[i]);
+    time += rhythm[i];
+  });
+  const totalDur = rhythm.reduce((a, b) => a + b, 0);
+  musicInterval = setTimeout(playTropicalLoop, totalDur * 1000 + 100);
+}
+
+// --- Reset ---
+function resetPage() {
+  stopPageAnimations();
+  if (musicPlaying) stopMusic();
+  document.getElementById('floatingElements').innerHTML = '';
+  document.querySelectorAll('.confetti-piece').forEach(c => c.remove());
+  setTimeout(init, 200);
+}
+
+function stopPageAnimations() {
+  document.querySelectorAll('[style]').forEach(el => {
+    if (el.closest('.ocean') || el.closest('.palm-tree') || el.closest('.page-wrapper') || el.closest('.sun') || el.closest('.footer') || el.closest('.floating-elements')) return;
+  });
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

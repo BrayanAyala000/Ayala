@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎂 Invitaciones de Cumpleaños</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0a;
+      color: white;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    .header { text-align: center; margin-bottom: 50px; }
+    .header .tag {
+      display: inline-block;
+      border: 1px solid rgba(255,215,0,0.4);
+      background: rgba(255,215,0,0.08);
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ffd700;
+      margin-bottom: 16px;
+    }
+    .header h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #ff6b9d, #ffd700, #00ff88, #00ccff, #ff6b9d);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: brillo 4s linear infinite;
+      margin-bottom: 12px;
+    }
+    @keyframes brillo { to { background-position: 300% center; } }
+    .header p { color: rgba(255,255,255,0.5); max-width: 600px; margin: 0 auto; line-height: 1.7; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      height: 320px;
+      cursor: pointer;
+      transition: all 0.4s;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .card-bg {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+    }
+    .card-overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.85) 100%);
+      z-index: 1;
+    }
+    .card-content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 24px;
+      z-index: 2;
+    }
+    .card-emoji {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .card-content h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .card-content p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.5;
+    }
+    .card-arrow {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      z-index: 2;
+      transition: all 0.3s;
+    }
+    .card:hover .card-arrow {
+      background: rgba(255,255,255,0.3);
+      transform: translateX(3px);
+    }
+
+    .card:hover { border-color: rgba(255,255,255,0.2); }
+
+    .footer {
+      text-align: center;
+      margin-top: 50px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+    .footer a { color: #00ff88; }
+    .footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { height: 260px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="tag">🎉 Colección de Temas</div>
+    <h1>Invitaciones de Cumpleaños</h1>
+    <p>Elige un tema para tu invitación de cumpleaños. Cada página es interactiva: sopla las velas, celebra con confeti y comparte.</p>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="footer">
+    <p>Made by <a href="/" style="color:#00ff88;">Brayan Ayala</a> · <a href="https://wa.me/59176527516" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a></p>
+  </div>
+
+  <script>
+    const temas = [
+      { archivo: 'coca-cola.html', emoji: '🥤', titulo: 'Coca-Cola', desc: 'Estilo refresco clásico con burbujas y rojo vibrante', bg: 'linear-gradient(135deg, #1a0000, #8b0000, #E61A27)' },
+      { archivo: 'galaxia.html', emoji: '🌌', titulo: 'Galaxia', desc: 'Estrellas, nebulosas y planetas en el espacio profundo', bg: 'linear-gradient(135deg, #0a0020, #1a0a3e, #3b1a6e)' },
+      { archivo: 'universo.html', emoji: '🌟', titulo: 'Universo', desc: 'Cosmos con estrellas fugaces y galaxias espirales', bg: 'linear-gradient(135deg, #000010, #0a0a30, #1a0a40)' },
+      { archivo: 'neon.html', emoji: '⚡', titulo: 'Neón Party', desc: 'Colores neón brillantes estilo Tron y arcade', bg: 'linear-gradient(135deg, #000, #1a0030, #001a1a)' },
+      { archivo: 'tropical.html', emoji: '🌴', titulo: 'Tropical / Playa', desc: 'Atardecer, palmeras y olas del océano', bg: 'linear-gradient(135deg, #ff6b35, #ff1493, #1e90ff)' },
+      { archivo: 'superheroe.html', emoji: '🦸', titulo: 'Superhéroe', desc: 'Estilo cómic con POW, BAM y capas', bg: 'linear-gradient(135deg, #1d3557, #e63946, #ffd60a)' },
+      { archivo: 'bajo-el-mar.html', emoji: '🐠', titulo: 'Bajo el Mar', desc: 'Océano profundo con peces, medusas y corales', bg: 'linear-gradient(135deg, #001220, #003d7a, #0077b6)' },
+      { archivo: 'invierno.html', emoji: '❄️', titulo: 'Invierno Mágico', desc: 'Nieve, aurora boreal y cristales de hielo', bg: 'linear-gradient(135deg, #0a1628, #1a2a4a, #a8d8ea)' },
+      { archivo: 'retro.html', emoji: '😎', titulo: 'Retro / Synthwave', desc: 'Estilo 80s con neón, sol y perspectiva retro', bg: 'linear-gradient(135deg, #1a0033, #ff00ff, #00ffff)' },
+      { archivo: 'fuego.html', emoji: '🔥', titulo: 'Fuego / Hollywood', desc: 'Lujo dorado, alfombra roja y llamas', bg: 'linear-gradient(135deg, #0a0a0a, #1a0a00, #ff4500)' },
+      { archivo: 'index.html#classic', emoji: '🎂', titulo: 'Clásico', desc: 'El diseño original con pastel, globos y confeti', bg: 'linear-gradient(135deg, #1a0a2e, #ff6b9d, #ffd700)' },
+    ];
+
+    function render() {
+      const grid = document.getElementById('grid');
+      grid.innerHTML = temas.map(t => `
+        <a href="${t.archivo}" class="card">
+          <div class="card-bg" style="background: ${t.bg};"></div>
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <span class="card-emoji">${t.emoji}</span>
+            <h3>${t.titulo}</h3>
+            <p>${t.desc}</p>
+          </div>
+          <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
+        </a>
+      `).join('');
+    }
+    render();
+  </script>
+</body>
+</html>

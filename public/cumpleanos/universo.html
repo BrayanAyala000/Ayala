@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños Cósmico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#ffd700;--blue:#00ccff;--violet:#8b5cf6;--white:#ffffff;
+  --deep:#000010;--edge:#000;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;color:var(--white);
+  background:radial-gradient(ellipse at center,var(--deep) 0%,var(--edge) 100%);
+  min-height:100vh;overflow-x:hidden;position:relative;
+}
+
+/* Star field layers */
+#starfield{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.star-layer{position:absolute;top:0;left:0;width:100%;height:100%}
+.star{position:absolute;border-radius:50%;background:var(--white)}
+
+/* Spiral galaxy SVG */
+.galaxy-wrap{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:800px;height:800px;opacity:.06;pointer-events:none;z-index:0;
+  animation:galaxySpin 120s linear infinite;
+}
+@keyframes galaxySpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+/* Shooting stars */
+.shooting-star{
+  position:fixed;height:2px;border-radius:2px;pointer-events:none;z-index:1;
+  background:linear-gradient(90deg,var(--white),transparent);opacity:0;
+}
+
+/* Main content */
+.page-wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:40px 20px 60px}
+
+/* Title */
+.cosmic-title{
+  font-family:'Exo 2',sans-serif;font-weight:900;font-size:clamp(2rem,6vw,4.5rem);
+  text-align:center;margin-bottom:10px;
+  background:linear-gradient(90deg,var(--gold),var(--blue),var(--violet),var(--gold));
+  background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:shimmer 4s ease-in-out infinite;
+  filter:drop-shadow(0 0 30px rgba(255,215,0,.4));
+}
+@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+.subtitle{font-family:'Exo 2',sans-serif;font-size:1.2rem;color:var(--blue);text-align:center;margin-bottom:40px;opacity:.8}
+
+/* Photo frame */
+.photo-container{position:relative;width:220px;height:220px;margin:30px auto 40px}
+
+/* Orbit rings */
+.orbit-ring{
+  position:absolute;border-radius:50%;border:1px solid;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+}
+.orbit-ring:nth-child(1){width:260px;height:260px;border-color:var(--gold);opacity:.5;animation:orbitSpin 8s linear infinite}
+.orbit-ring:nth-child(2){width:300px;height:300px;border-color:var(--blue);opacity:.35;animation:orbitSpin 12s linear infinite reverse}
+.orbit-ring:nth-child(3){width:340px;height:340px;border-color:var(--violet);opacity:.25;animation:orbitSpin 16s linear infinite}
+@keyframes orbitSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+/* Orbit dots */
+.orbit-dot{
+  position:absolute;width:8px;height:8px;border-radius:50%;
+  top:-4px;left:50%;margin-left:-4px;
+}
+
+.photo-ring{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:200px;height:200px;border-radius:50%;
+  border:3px solid var(--gold);
+  box-shadow:0 0 15px rgba(255,215,0,.5),0 0 30px rgba(255,215,0,.25),inset 0 0 15px rgba(255,215,0,.3);
+}
+.photo-ring::after{
+  content:'';position:absolute;top:-8px;left:-8px;right:-8px;bottom:-8px;
+  border-radius:50%;border:2px solid var(--gold);opacity:.4;
+}
+.photo-inner{
+  width:200px;height:200px;border-radius:50%;overflow:hidden;margin:10px;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle,#0a0a2e,#000);
+  font-size:5rem;
+}
+.photo-inner img{width:100%;height:100%;object-fit:cover}
+.photo-emoji{font-size:5rem;filter:drop-shadow(0 0 20px var(--gold))}
+
+/* Info */
+.info-box{
+  background:rgba(255,255,255,.05);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.1);border-radius:16px;
+  padding:25px 35px;margin:20px auto;max-width:500px;width:100%;text-align:center;
+}
+.info-box .label{color:var(--blue);font-size:.85rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:4px}
+.info-box .value{font-family:'Exo 2',sans-serif;font-size:1.5rem;color:var(--gold);margin-bottom:15px}
+.info-box .value:last-child{margin-bottom:0}
+
+/* Cake */
+.cake-section{margin:50px auto;text-align:center}
+.cake-title{font-family:'Exo 2',sans-serif;font-size:1.6rem;color:var(--violet);margin-bottom:30px}
+.cake-wrap{position:relative;display:inline-block}
+
+.cake{
+  width:180px;height:130px;border-radius:12px 12px 8px 8px;position:relative;
+  background:linear-gradient(135deg,#0c0c3d 0%,#1a1a4e 50%,#0c0c3d 100%);
+  border:2px solid rgba(255,215,0,.4);
+  box-shadow:0 8px 30px rgba(0,0,0,.6);
+  overflow:hidden;
+}
+.cake::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg,rgba(255,215,0,.08) 3deg,transparent 6deg);
+  border-radius:inherit;
+}
+.cake-star{
+  position:absolute;color:var(--gold);font-size:10px;opacity:.6;
+}
+.cake-layer{
+  position:absolute;left:0;right:0;height:4px;bottom:30px;
+  background:linear-gradient(90deg,transparent,var(--blue),transparent);border-radius:2px;
+}
+.cake-layer:nth-child(2){bottom:65px;background:linear-gradient(90deg,transparent,var(--violet),transparent)}
+.cake-layer:nth-child(3){bottom:100px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+/* Candles */
+.candles{position:absolute;top:-35px;left:0;right:0;display:flex;justify-content:center;gap:22px}
+.candle{position:relative;display:flex;flex-direction:column;align-items:center}
+.candle-body{width:6px;height:28px;background:linear-gradient(180deg,var(--blue),#0066aa);border-radius:2px 2px 3px 3px}
+.candle-wick{width:2px;height:8px;background:#333;border-radius:1px}
+.flame{
+  width:14px;height:22px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+  background:radial-gradient(ellipse at bottom,var(--gold) 0%,#ff8c00 60%,#ff4500 100%);
+  animation:flicker .4s ease-in-out infinite alternate alternate-reverse;
+  position:relative;top:-2px;
+  filter:drop-shadow(0 0 6px var(--gold)) drop-shadow(0 0 12px rgba(255,140,0,.6));
+}
+.candle:nth-child(2) .flame{animation-delay:.15s}
+.candle:nth-child(3) .flame{animation-delay:.3s}
+.candle:nth-child(4) .flame{animation-delay:.1s}
+.candle:nth-child(5) .flame{animation-delay:.25s}
+@keyframes flicker{
+  0%{transform:scaleY(1) scaleX(1) rotate(-2deg);opacity:1}
+  100%{transform:scaleY(1.1) scaleX(.9) rotate(2deg);opacity:.85}
+}
+
+/* Buttons */
+.btn-group{display:flex;gap:15px;flex-wrap:wrap;justify-content:center;margin:30px auto}
+.btn{
+  font-family:'Exo 2',sans-serif;font-size:1.1rem;font-weight:700;
+  padding:14px 32px;border:none;border-radius:50px;cursor:pointer;
+  position:relative;overflow:hidden;transition:all .3s;
+  display:flex;align-items:center;gap:8px;
+}
+.btn i{font-size:1.2rem}
+.btn-celebrar{
+  background:linear-gradient(135deg,var(--gold),#ff8c00);color:#000;
+  box-shadow:0 4px 25px rgba(255,215,0,.4);
+}
+.btn-celebrar:hover{transform:scale(1.05);box-shadow:0 6px 35px rgba(255,215,0,.6)}
+.btn-musica{
+  background:linear-gradient(135deg,var(--violet),#6d28d9);color:var(--white);
+  box-shadow:0 4px 25px rgba(139,92,246,.4);
+}
+.btn-musica:hover{transform:scale(1.05);box-shadow:0 6px 35px rgba(139,92,246,.6)}
+.btn-reset{
+  background:linear-gradient(135deg,var(--blue),#0077aa);color:var(--white);
+  box-shadow:0 4px 25px rgba(0,204,255,.3);
+}
+.btn-reset:hover{transform:scale(1.05);box-shadow:0 6px 35px rgba(0,204,255,.5)}
+
+/* Big Bang burst */
+.bang-particle{
+  position:fixed;border-radius:50%;pointer-events:none;z-index:999;
+  animation:bangFly 1s ease-out forwards;
+}
+@keyframes bangFly{
+  0%{opacity:1;transform:translate(0,0) scale(1)}
+  100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(0)}
+}
+
+/* Confetti */
+.confetti{
+  position:fixed;width:8px;height:14px;pointer-events:none;z-index:998;
+  animation:confettiFall linear forwards;
+  border-radius:2px;
+}
+@keyframes confettiFall{
+  0%{opacity:1;transform:translateY(0) rotate(0deg)}
+  100%{opacity:0;transform:translateY(100vh) rotate(720deg)}
+}
+
+/* Footer */
+footer{
+  text-align:center;padding:40px 20px;margin-top:40px;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+footer p{font-size:.9rem;color:rgba(255,255,255,.5);margin-bottom:12px}
+footer a{color:var(--blue);text-decoration:none;margin:0 10px;font-size:1.4rem;transition:color .3s}
+footer a:hover{color:var(--gold)}
+
+@media(max-width:480px){
+  .photo-container{width:170px;height:170px}
+  .photo-ring{width:150px;height:150px}
+  .photo-inner{width:150px;height:150px}
+  .orbit-ring:nth-child(1){width:200px;height:200px}
+  .orbit-ring:nth-child(2){width:230px;height:230px}
+  .orbit-ring:nth-child(3){width:260px;height:260px}
+  .btn-group{flex-direction:column;align-items:center}
+  .cake{width:150px;height:110px}
+  .candles{gap:16px}
+}
+</style>
+</head>
+<body>
+
+<div class="galaxy-wrap">
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="gs" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd700" stop-opacity=".3"/>
+      <stop offset="50%" stop-color="#8b5cf6" stop-opacity=".15"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(200,200)">
+    <ellipse rx="180" ry="60" fill="none" stroke="url(#gs)" stroke-width="8" opacity=".6" transform="rotate(30)"/>
+    <ellipse rx="150" ry="50" fill="none" stroke="url(#gs)" stroke-width="6" opacity=".5" transform="rotate(50)"/>
+    <ellipse rx="120" ry="40" fill="none" stroke="url(#gs)" stroke-width="5" opacity=".4" transform="rotate(70)"/>
+    <ellipse rx="90" ry="30" fill="none" stroke="url(#gs)" stroke-width="4" opacity=".35" transform="rotate(10)"/>
+    <ellipse rx="60" ry="20" fill="none" stroke="url(#gs)" stroke-width="3" opacity=".3" transform="rotate(90)"/>
+    <circle r="8" fill="#ffd700" opacity=".5"/>
+  </g>
+</svg>
+</div>
+
+<div id="starfield"><div class="star-layer" id="layer0"></div><div class="star-layer" id="layer1"></div><div class="star-layer" id="layer2"></div></div>
+<div id="shooting-stars"></div>
+
+<div class="page-wrap">
+  <h1 class="cosmic-title">¡Feliz Cumpleaños!</h1>
+  <p class="subtitle" id="subtitle-text"></p>
+
+  <div class="photo-container">
+    <div class="orbit-ring"><div class="orbit-dot" style="background:var(--gold);box-shadow:0 0 8px var(--gold)"></div></div>
+    <div class="orbit-ring"><div class="orbit-dot" style="background:var(--blue);box-shadow:0 0 8px var(--blue)"></div></div>
+    <div class="orbit-ring"><div class="orbit-dot" style="background:var(--violet);box-shadow:0 0 8px var(--violet)"></div></div>
+    <div class="photo-ring"></div>
+    <div class="photo-inner" id="photoSlot">
+      <span class="photo-emoji">🌟</span>
+    </div>
+  </div>
+
+  <div class="info-box" id="infoBox" style="display:none">
+    <div class="label">Nombre</div><div class="value" id="valNombre"></div>
+    <div class="label">Edad</div><div class="value" id="valEdad"></div>
+    <div class="label">Fecha</div><div class="value" id="valFecha"></div>
+    <div class="label">Lugar</div><div class="value" id="valLugar"></div>
+  </div>
+
+  <div class="cake-section">
+    <div class="cake-title">🎂 Pastel Cósmico</div>
+    <div class="cake-wrap">
+      <div class="candles" id="candles"></div>
+      <div class="cake" id="cake">
+        <div class="cake-layer"></div>
+        <div class="cake-layer"></div>
+        <div class="cake-layer"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-group">
+    <button class="btn btn-celebrar" onclick="celebrar()"><i class="fa-solid fa-star"></i> ¡Celebrar!</button>
+    <button class="btn btn-musica" onclick="toggleMusica()"><i class="fa-solid fa-music"></i> Música</button>
+    <button class="btn btn-reset" onclick="reiniciar()"><i class="fa-solid fa-rotate-right"></i> Reiniciar</button>
+  </div>
+</div>
+
+<footer>
+  <p>Made by Brayan Ayala</p>
+  <a href="https://wa.me/521" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+  <a href="/" title="Inicio"><i class="fa-solid fa-house"></i></a>
+</footer>
+
+<script>
+const CONFIG = {
+  nombre: 'Sofía',
+  foto: '',
+  edad: null,
+  fecha: '',
+  lugar: ''
+};
+
+/* ---------- Stars ---------- */
+(function createStars(){
+  const counts = [120,100,80];
+  for(let l=0;l<3;l++){
+    const layer = document.getElementById('layer'+l);
+    for(let i=0;i<counts[l];i++){
+      const s = document.createElement('div');
+      s.className='star';
+      const size = l===0?1.5:l===1?2:2.5;
+      s.style.cssText=`width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;opacity:${.3+Math.random()*.7};animation:twinkle ${1.5+Math.random()*3}s ease-in-out ${Math.random()*3}s infinite alternate`;
+      layer.appendChild(s);
+    }
+  }
+  const style=document.createElement('style');
+  style.textContent='@keyframes twinkle{0%{opacity:.2;transform:scale(.8)}100%{opacity:1;transform:scale(1.2)}}';
+  document.head.appendChild(style);
+})();
+
+/* ---------- Parallax ---------- */
+(function parallax(){
+  let sy=0;
+  const layers=document.querySelectorAll('.star-layer');
+  const speeds=[.02,.05,.09];
+  window.addEventListener('scroll',()=>{sy=window.pageYOffset},{passive:true});
+  function loop(){
+    layers.forEach((l,i)=>{l.style.transform=`translateY(${sy*speeds[i]}px)`});
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ---------- Shooting stars ---------- */
+(function shootingStars(){
+  const cont=document.getElementById('shooting-stars');
+  function spawn(){
+    const el=document.createElement('div');
+    el.className='shooting-star';
+    const y=Math.random()*window.innerHeight*.6;
+    const w=60+Math.random()*120;
+    const dur=.6+Math.random()*.6;
+    el.style.cssText=`top:${y}px;width:${w}px;background:linear-gradient(90deg,transparent,${['var(--white)','var(--gold)','var(--blue)'][Math.floor(Math.random()*3)]});animation:shoot ${dur}s linear forwards`;
+    cont.appendChild(el);
+    setTimeout(()=>el.remove(),dur*1000+100);
+    setTimeout(spawn,2000+Math.random()*5000);
+  }
+  const s=document.createElement('style');
+  s.textContent='@keyframes shoot{0%{opacity:0;transform:translateX(-50px)}10%{opacity:1}100%{opacity:0;transform:translateX(calc(100vw + 100px))}}';
+  document.head.appendChild(s);
+  setTimeout(spawn,1500);
+})();
+
+/* ---------- Populate ---------- */
+(function init(){
+  const sub=document.getElementById('subtitle-text');
+  sub.textContent=`Un universo de celebración para ${CONFIG.nombre}`;
+  if(CONFIG.foto){
+    document.getElementById('photoSlot').innerHTML=`<img src="${CONFIG.foto}" alt="${CONFIG.nombre}">`;
+  }
+  if(CONFIG.edad||CONFIG.fecha||CONFIG.lugar){
+    const box=document.getElementById('infoBox');
+    box.style.display='block';
+    document.getElementById('valNombre').textContent=CONFIG.nombre;
+    document.getElementById('valEdad').textContent=CONFIG.edad?CONFIG.edad+' años':'—';
+    document.getElementById('valFecha').textContent=CONFIG.fecha||'—';
+    document.getElementById('valLugar').textContent=CONFIG.lugar||'—';
+  }
+})();
+
+/* ---------- Candles ---------- */
+(function buildCandles(){
+  const cont=document.getElementById('candles');
+  for(let i=0;i<5;i++){
+    const c=document.createElement('div');
+    c.className='candle';
+    c.innerHTML=`<div class="flame"></div><div class="candle-wick"></div><div class="candle-body"></div>`;
+    cont.appendChild(c);
+  }
+})();
+
+/* ---------- Cake stars ---------- */
+(function cakeDecor(){
+  const cake=document.getElementById('cake');
+  for(let i=0;i<12;i++){
+    const s=document.createElement('div');
+    s.className='cake-star';
+    s.innerHTML='★';
+    s.style.cssText=`top:${10+Math.random()*100}px;left:${5+Math.random()*165}px;opacity:${.3+Math.random()*.5}`;
+    cake.appendChild(s);
+  }
+})();
+
+/* ---------- Big Bang ---------- */
+function bigBang(x,y){
+  const colors=['#ffd700','#00ccff','#8b5cf6','#ffffff','#ff8c00','#ff4500'];
+  for(let i=0;i<40;i++){
+    const p=document.createElement('div');
+    p.className='bang-particle';
+    const angle=Math.random()*Math.PI*2;
+    const dist=100+Math.random()*250;
+    const tx=Math.cos(angle)*dist;
+    const ty=Math.sin(angle)*dist;
+    const size=3+Math.random()*8;
+    p.style.cssText=`left:${x}px;top:${y}px;width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*colors.length)]};--tx:${tx}px;--ty:${ty}px;`;
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),1100);
+  }
+}
+
+/* ---------- Confetti ---------- */
+function spawnConfetti(){
+  const colors=['#ffd700','#00ccff','#8b5cf6','#ffffff','#ff8c00'];
+  for(let i=0;i<80;i++){
+    setTimeout(()=>{
+      const c=document.createElement('div');
+      c.className='confetti';
+      const dur=2+Math.random()*3;
+      c.style.cssText=`left:${Math.random()*100}vw;top:-20px;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${dur}s;transform:rotate(${Math.random()*360}deg);width:${6+Math.random()*8}px;height:${10+Math.random()*14}px`;
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(),dur*1000+200);
+    },i*30);
+  }
+}
+
+/* ---------- Actions ---------- */
+function celebrar(){
+  const btn=document.querySelector('.btn-celebrar');
+  const r=btn.getBoundingClientRect();
+  bigBang(r.left+r.width/2, r.top+r.height/2);
+  spawnConfetti();
+}
+
+/* ---------- Web Audio ---------- */
+let audioCtx=null;
+let musicOn=false;
+let melodyInterval=null;
+
+function toggleMusica(){
+  if(!audioCtx) audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  if(musicOn){musicOn=false;clearInterval(melodyInterval);return}
+  musicOn=true;
+  const notes=[523,587,659,698,784,880,988,1047,880,784,698,659,587,523];
+  let idx=0;
+  function playNote(){
+    if(!musicOn)return;
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+    osc.type='sine';
+    osc.frequency.value=notes[idx%notes.length];
+    gain.gain.setValueAtTime(.15,audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.35);
+    osc.connect(gain);gain.connect(audioCtx.destination);
+    osc.start();osc.stop(audioCtx.currentTime+.35);
+    idx++;
+  }
+  playNote();
+  melodyInterval=setInterval(playNote,400);
+}
+
+function reiniciar(){
+  musicOn=false;if(melodyInterval)clearInterval(melodyInterval);
+  document.querySelectorAll('.bang-particle,.confetti').forEach(e=>e.remove());
+}
+</script>
+</body>
+</html>

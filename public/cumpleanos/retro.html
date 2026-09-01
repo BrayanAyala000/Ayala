@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños - Retro Synthwave</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Monoton&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --pink:#ff00ff;--cyan:#00ffff;--purple:#800080;
+    --orange:#ff6600;--yellow:#ffff00;--dark:#1a0033;
+  }
+  html,body{width:100%;min-height:100vh;overflow-x:hidden;font-family:'Inter',sans-serif;color:#fff}
+  body{background:var(--dark);display:flex;flex-direction:column;align-items:center;position:relative}
+
+  /* ── Scanline overlay ── */
+  .scanlines{position:fixed;inset:0;pointer-events:none;z-index:9999;
+    background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.08) 2px,rgba(0,0,0,0.08) 4px)}
+
+  /* ── Sky & Horizon ── */
+  .scene{position:fixed;inset:0;overflow:hidden;z-index:0}
+  .sky{position:absolute;top:0;left:0;right:0;height:55%;
+    background:linear-gradient(180deg,#1a0033 0%,#2d004d 30%,#6b0070 55%,#ff4500 78%,#ff6600 88%,#ffcc00 100%)}
+  .horizon{position:absolute;top:55%;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--pink),var(--cyan),var(--pink),transparent);
+    box-shadow:0 0 20px var(--pink),0 0 40px var(--purple);z-index:2}
+
+  /* ── Retro Sun ── */
+  .sun{position:absolute;top:calc(55% - 90px);left:50%;transform:translateX(-50%);
+    width:180px;height:180px;border-radius:50%;
+    background:linear-gradient(180deg,#ffff00 0%,#ff6600 40%,#ff0066 70%,#ff00ff 100%);
+    z-index:1;overflow:hidden;
+    box-shadow:0 0 60px #ff6600,0 0 120px rgba(255,102,0,0.5)}
+  .sun-stripe{position:absolute;left:0;right:0;height:8px;background:var(--dark);opacity:0.6}
+
+  /* ── Perspective Grid ── */
+  .grid-container{position:absolute;top:55%;left:0;right:0;bottom:0;overflow:hidden;
+    perspective:400px;z-index:1}
+  .grid-floor{position:absolute;top:0;left:-50%;width:200%;height:100%;
+    transform:rotateX(60deg);transform-origin:top center;
+    background:repeating-linear-gradient(90deg,transparent,transparent 58px,var(--pink) 58px,var(--pink) 60px),
+               repeating-linear-gradient(0deg,transparent,transparent 38px,rgba(0,255,255,0.4) 38px,rgba(0,255,255,0.4) 40px);
+    animation:gridScroll 2s linear infinite}
+  @keyframes gridScroll{0%{background-position:0 0,0 0}100%{background-position:60px 0,0 -40px}}
+
+  /* ── Palm Trees ── */
+  .palm{position:absolute;bottom:0;z-index:3}
+  .palm-left{left:2%}.palm-right{right:3%}
+  .palm svg{filter:drop-shadow(0 0 8px rgba(0,255,255,0.3))}
+
+  /* ── Content ── */
+  .content{position:relative;z-index:10;width:100%;max-width:700px;
+    padding:30px 20px 60px;display:flex;flex-direction:column;align-items:center;gap:24px}
+
+  /* ── Title with chrome effect ── */
+  .title-wrap{text-align:center;position:relative}
+  .title{font-family:'Monoton',cursive;font-size:clamp(2rem,6vw,4rem);
+    background:linear-gradient(180deg,#fff 0%,#ff00ff 25%,#00ffff 50%,#ff00ff 75%,#fff 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(2px 2px 0 rgba(255,0,255,0.6)) drop-shadow(-2px -2px 0 rgba(0,255,255,0.6));
+    line-height:1.2;animation:chromeShift 3s ease-in-out infinite alternate}
+  .title-reflection{font-family:'Monoton',cursive;font-size:clamp(2rem,6vw,4rem);
+    background:linear-gradient(0deg,transparent 0%,rgba(0,255,255,0.15) 30%,rgba(255,0,255,0.08) 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    transform:scaleY(-0.4) translateY(-10px);opacity:0.5;filter:blur(1px);line-height:1.2;pointer-events:none}
+  @keyframes chromeShift{0%{filter:drop-shadow(2px 2px 0 rgba(255,0,255,0.6)) drop-shadow(-2px -2px 0 rgba(0,255,255,0.6)) hue-rotate(0deg)}
+    100%{filter:drop-shadow(2px 2px 0 rgba(255,0,255,0.6)) drop-shadow(-2px -2px 0 rgba(0,255,255,0.6)) hue-rotate(20deg)}}
+
+  /* ── Chromatic Aberration ── */
+  .chromatic{position:relative}
+  .chromatic::before,.chromatic::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;
+    background:inherit;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    pointer-events:none}
+  .chromatic::before{transform:translate(-2px,-1px);opacity:0.5;filter:blur(0)}
+  .chromatic::after{transform:translate(2px,1px);opacity:0.5;filter:blur(0)}
+
+  /* ── Photo Frame ── */
+  .photo-frame{width:180px;height:180px;border-radius:50%;position:relative;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--dark);overflow:hidden;flex-shrink:0}
+  .photo-frame::before{content:'';position:absolute;inset:-4px;border-radius:50%;
+    background:conic-gradient(var(--pink),var(--cyan),var(--pink),var(--cyan),var(--pink));
+    z-index:-1;animation:neonSpin 4s linear infinite;
+    box-shadow:0 0 20px var(--pink),0 0 40px rgba(0,255,255,0.4),inset 0 0 20px rgba(255,0,255,0.3)}
+  @keyframes neonSpin{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+  .photo-frame img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+  .photo-emoji{font-size:72px;line-height:1}
+
+  /* ── Info Card ── */
+  .info-card{background:rgba(26,0,51,0.85);border:2px solid var(--pink);
+    border-radius:16px;padding:24px 32px;text-align:center;width:100%;max-width:420px;
+    box-shadow:0 0 20px rgba(255,0,255,0.3),inset 0 0 30px rgba(0,0,0,0.5);backdrop-filter:blur(8px)}
+  .info-card h2{font-family:'Monoton',cursive;font-size:1.4rem;color:var(--cyan);
+    text-shadow:0 0 10px var(--cyan);margin-bottom:12px}
+  .info-card .detail{font-size:1rem;margin:6px 0;color:#ddd}
+  .info-card .detail i{color:var(--pink);margin-right:8px;width:18px}
+  .info-card .highlight{color:var(--yellow);font-weight:700;font-size:1.15rem;
+    text-shadow:0 0 8px rgba(255,255,0,0.5)}
+
+  /* ── Cake ── */
+  .cake-area{position:relative;width:220px;height:180px;flex-shrink:0}
+  .cake-tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:8px 8px 12px 12px;
+    border:2px solid var(--cyan);background:linear-gradient(180deg,#0d001a,#1a0033);
+    box-shadow:0 0 12px rgba(0,255,255,0.4),inset 0 0 15px rgba(255,0,255,0.15)}
+  .cake-tier-1{bottom:0;width:160px;height:60px;border-color:var(--pink);
+    box-shadow:0 0 12px rgba(255,0,255,0.5)}
+  .cake-tier-2{bottom:58px;width:120px;height:50px}
+  .cake-tier-3{bottom:106px;width:80px;height:40px;border-color:var(--purple);
+    box-shadow:0 0 12px rgba(128,0,128,0.6)}
+  .cake-stripe{position:absolute;left:8px;right:8px;height:2px;
+    background:linear-gradient(90deg,transparent,var(--pink),var(--cyan),transparent);opacity:0.6}
+  .candle{position:absolute;bottom:0;width:4px;border-radius:2px 2px 0 0;
+    background:linear-gradient(180deg,#ddd,#999)}
+  .candle-flame{position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+    width:8px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    animation:flicker 0.4s ease-in-out infinite alternate}
+  @keyframes flicker{0%{transform:translateX(-50%) scale(1);opacity:1}100%{transform:translateX(-50%) scale(1.15,0.85);opacity:0.8}}
+  .candle-group{position:absolute;top:106px;width:80px}
+
+  /* ── Buttons ── */
+  .btn-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .btn{font-family:'Inter',sans-serif;font-size:1rem;font-weight:700;padding:12px 28px;
+    border:2px solid;border-radius:8px;cursor:pointer;text-transform:uppercase;letter-spacing:1px;
+    transition:all 0.25s;position:relative;overflow:hidden}
+  .btn-celebrar{background:linear-gradient(135deg,rgba(255,0,255,0.2),rgba(0,255,255,0.2));
+    border-color:var(--pink);color:var(--pink);text-shadow:0 0 6px var(--pink);
+    box-shadow:0 0 15px rgba(255,0,255,0.3)}
+  .btn-celebrar:hover{background:rgba(255,0,255,0.35);box-shadow:0 0 30px rgba(255,0,255,0.6)}
+  .btn-celebrar.flash{animation:neonFlash 0.15s 6 alternate}
+  @keyframes neonFlash{0%{box-shadow:0 0 10px var(--pink)}100%{box-shadow:0 0 50px var(--pink),0 0 100px var(--cyan)}}
+  .btn-musica{background:rgba(0,255,255,0.15);border-color:var(--cyan);color:var(--cyan);
+    text-shadow:0 0 6px var(--cyan);box-shadow:0 0 15px rgba(0,255,255,0.3)}
+  .btn-musica:hover{background:rgba(0,255,255,0.3);box-shadow:0 0 30px rgba(0,255,255,0.5)}
+  .btn-reset{background:rgba(255,255,0,0.1);border-color:var(--yellow);color:var(--yellow);
+    text-shadow:0 0 6px var(--yellow);box-shadow:0 0 10px rgba(255,255,0,0.2)}
+  .btn-reset:hover{background:rgba(255,255,0,0.25);box-shadow:0 0 25px rgba(255,255,0,0.4)}
+
+  /* ── Confetti ── */
+  .confetti-piece{position:fixed;width:8px;height:14px;z-index:9998;pointer-events:none;
+    animation:confettiFall linear forwards}
+  @keyframes confettiFall{
+    0%{opacity:1;transform:translateY(0) rotate(0deg) scale(1)}
+    80%{opacity:1}
+    100%{opacity:0;transform:translateY(105vh) rotate(720deg) scale(0.5)}
+  }
+
+  /* ── Footer ── */
+  footer{position:relative;z-index:10;padding:20px;text-align:center;
+    border-top:1px solid rgba(255,0,255,0.3);width:100%;margin-top:20px}
+  footer p{font-size:0.85rem;color:rgba(255,255,255,0.7);margin-bottom:8px}
+  footer a{color:var(--cyan);text-decoration:none;margin:0 10px;font-size:1.2rem;
+    transition:color 0.3s,text-shadow 0.3s}
+  footer a:hover{color:var(--pink);text-shadow:0 0 10px var(--pink)}
+  footer .author{font-family:'Monoton',cursive;font-size:0.75rem;color:var(--purple);
+    margin-top:6px;letter-spacing:1px}
+
+  /* ── Responsive ── */
+  @media(max-width:500px){
+    .sun{width:120px;height:120px;top:calc(55% - 60px)}
+    .photo-frame{width:140px;height:140px}
+    .cake-area{width:170px;height:150px}
+    .cake-tier-1{width:130px;height:50px}
+    .cake-tier-2{width:100px;height:42px}
+    .cake-tier-3{width:70px;height:35px}
+    .info-card{padding:18px 20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- Scanline overlay -->
+<div class="scanlines"></div>
+
+<!-- Background scene -->
+<div class="scene">
+  <div class="sky"></div>
+  <div class="sun" id="sun"></div>
+  <div class="horizon"></div>
+  <div class="grid-container"><div class="grid-floor"></div></div>
+  <!-- Palm trees -->
+  <div class="palm palm-left">
+    <svg width="100" height="200" viewBox="0 0 100 200"><path d="M50 200 Q48 140 50 80 Q30 40 5 20 Q25 50 50 70 Q40 30 20 5 Q35 35 50 65 Q45 25 35 0 Q50 30 55 60 Q60 20 80 0 Q65 30 55 62 Q70 25 95 5 Q75 35 55 68 Q80 40 100 20 Q75 50 52 75 Q52 140 50 200Z" fill="#0d001a" stroke="var(--cyan)" stroke-width="0.5" opacity="0.7"/></svg>
+  </div>
+  <div class="palm palm-right">
+    <svg width="110" height="210" viewBox="0 0 110 210"><path d="M55 210 Q53 145 55 80 Q35 40 5 18 Q28 48 55 70 Q42 28 18 2 Q38 32 55 65 Q48 22 30 -2 Q52 28 58 62 Q65 18 95 0 Q72 28 58 65 Q82 38 110 15 Q85 45 58 72 Q56 145 55 210Z" fill="#0d001a" stroke="var(--pink)" stroke-width="0.5" opacity="0.6"/></svg>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="content">
+  <div class="title-wrap">
+    <h1 class="title" id="mainTitle">¡Feliz Cumpleaños!</h1>
+    <div class="title-reflection" aria-hidden="true">¡Feliz Cumpleaños!</div>
+  </div>
+
+  <div class="photo-frame" id="photoFrame">
+    <span class="photo-emoji" id="photoContent">😎</span>
+  </div>
+
+  <div class="info-card" id="infoCard">
+    <h2 id="nameDisplay"></h2>
+    <div id="detailsContainer"></div>
+  </div>
+
+  <div class="cake-area">
+    <div class="cake-tier cake-tier-1"><div class="cake-stripe" style="top:12px"></div><div class="cake-stripe" style="top:28px"></div><div class="cake-stripe" style="top:44px"></div></div>
+    <div class="cake-tier cake-tier-2"><div class="cake-stripe" style="top:10px"></div><div class="cake-stripe" style="top:25px"></div></div>
+    <div class="cake-tier cake-tier-3"><div class="cake-stripe" style="top:12px"></div></div>
+    <div class="candle-group" id="candleGroup"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-celebrar" id="btnCelebrate"><i class="fas fa-party-horn"></i> ¡Celebrar!</button>
+    <button class="btn btn-musica" id="btnMusic"><i class="fas fa-music"></i> Música</button>
+    <button class="btn btn-reset" id="btnReset"><i class="fas fa-rotate-right"></i> Reiniciar</button>
+  </div>
+</div>
+
+<footer>
+  <p>Hecho con <i class="fas fa-heart" style="color:var(--pink)"></i> para una occasion especial</p>
+  <div>
+    <a href="https://wa.me/" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <a href="/" title="Inicio"><i class="fas fa-home"></i></a>
+  </div>
+  <p class="author">Made by Brayan Ayala</p>
+</footer>
+
+<script>
+// ── CONFIG ──
+const CONFIG = {
+  nombre: 'Sofía',
+  foto: '',
+  edad: null,
+  fecha: '',
+  lugar: ''
+};
+
+// ── Build Sun Stripes ──
+(function buildSun(){
+  const sun = document.getElementById('sun');
+  const stripePositions = [28,42,56,70,82];
+  stripePositions.forEach(pct => {
+    const s = document.createElement('div');
+    s.className = 'sun-stripe';
+    s.style.top = pct + '%';
+    const h = 6 + (pct / 10);
+    s.style.height = h + 'px';
+    sun.appendChild(s);
+  });
+})();
+
+// ── Build Candles ──
+(function buildCandles(){
+  const group = document.getElementById('candleGroup');
+  const flameColors = ['#ff00ff','#00ffff','#800080','#ff00ff','#00ffff'];
+  const positions = [14,26,38,50,62];
+  positions.forEach((x, i) => {
+    const c = document.createElement('div');
+    c.className = 'candle';
+    c.style.left = x + 'px';
+    c.style.bottom = '0';
+    c.style.height = '22px';
+    const f = document.createElement('div');
+    f.className = 'candle-flame';
+    f.style.background = `radial-gradient(ellipse,#fff 10%,${flameColors[i]} 60%,transparent)`;
+    f.style.boxShadow = `0 0 8px ${flameColors[i]},0 0 16px ${flameColors[i]}`;
+    f.style.animationDelay = (i * 0.08) + 's';
+    c.appendChild(f);
+    group.appendChild(c);
+  });
+})();
+
+// ── Populate Info ──
+(function populateInfo(){
+  const nameEl = document.getElementById('nameDisplay');
+  const detEl = document.getElementById('detailsContainer');
+  nameEl.textContent = CONFIG.nombre;
+
+  if (CONFIG.edad !== null) {
+    detEl.innerHTML += `<p class="detail highlight">🎉 ${CONFIG.edad} AÑOS 🎉</p>`;
+  }
+  if (CONFIG.fecha) {
+    detEl.innerHTML += `<p class="detail"><i class="fas fa-calendar"></i>${CONFIG.fecha}</p>`;
+  }
+  if (CONFIG.lugar) {
+    detEl.innerHTML += `<p class="detail"><i class="fas fa-location-dot"></i>${CONFIG.lugar}</p>`;
+  }
+  if (!detEl.innerHTML) {
+    detEl.innerHTML = `<p class="detail"><i class="fas fa-cake-candles"></i>¡Un día muy especial!</p>`;
+  }
+
+  // Photo
+  if (CONFIG.foto) {
+    const frame = document.getElementById('photoFrame');
+    const emoji = document.getElementById('photoContent');
+    emoji.remove();
+    const img = document.createElement('img');
+    img.src = CONFIG.foto;
+    img.alt = CONFIG.nombre;
+    img.loading = 'lazy';
+    img.onerror = function(){ this.remove(); document.getElementById('photoFrame').appendChild(emoji); };
+    frame.appendChild(img);
+  }
+})();
+
+// ── Confetti ──
+function spawnConfetti(count){
+  const colors = ['#ff00ff','#00ffff','#ffff00','#ff6600','#800080','#ff3399','#00ff99'];
+  for (let i = 0; i < count; i++){
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.top = '-20px';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    el.style.width = (6 + Math.random() * 6) + 'px';
+    el.style.height = (10 + Math.random() * 8) + 'px';
+    el.style.animationDuration = (2.5 + Math.random() * 2) + 's';
+    el.style.animationDelay = (Math.random() * 1.5) + 's';
+    el.style.boxShadow = `0 0 4px ${el.style.background}`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 6000);
+  }
+}
+
+// ── Web Audio Synthwave ──
+let audioCtx = null;
+let musicPlaying = false;
+let musicInterval = null;
+
+function startMusic(){
+  if (musicPlaying) return;
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  musicPlaying = true;
+
+  const notes = [261.63,293.66,329.63,349.23,392,440,493.88,523.25,
+                 493.88,440,392,349.23,329.63,293.66,261.63,329.63,
+                 392,523.25,493.88,440,392,349.23,329.63,392,
+                 440,523.25,587.33,523.25,493.88,440,392,329.63];
+  let idx = 0;
+
+  function playNote(){
+    if (!musicPlaying) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'square';
+    osc.frequency.value = notes[idx % notes.length];
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+    idx++;
+  }
+
+  musicInterval = setInterval(playNote, 300);
+  playNote();
+}
+
+function stopMusic(){
+  musicPlaying = false;
+  if (musicInterval) clearInterval(musicInterval);
+}
+
+// ── Button Handlers ──
+document.getElementById('btnCelebrate').addEventListener('click', function(){
+  const btn = this;
+  btn.classList.remove('flash');
+  void btn.offsetWidth;
+  btn.classList.add('flash');
+  spawnConfetti(80);
+
+  // title color burst
+  const t = document.getElementById('mainTitle');
+  t.style.animation = 'none';
+  void t.offsetWidth;
+  t.style.animation = 'chromeShift 0.3s ease-in-out 5 alternate';
+  setTimeout(() => { t.style.animation = 'chromeShift 3s ease-in-out infinite alternate'; }, 1500);
+});
+
+document.getElementById('btnMusic').addEventListener('click', function(){
+  if (musicPlaying) {
+    stopMusic();
+    this.innerHTML = '<i class="fas fa-music"></i> Música';
+  } else {
+    startMusic();
+    this.innerHTML = '<i class="fas fa-pause"></i> Pausar';
+  }
+});
+
+document.getElementById('btnReset').addEventListener('click', function(){
+  stopMusic();
+  document.querySelectorAll('.confetti-piece').forEach(c => c.remove());
+  document.getElementById('btnMusic').innerHTML = '<i class="fas fa-music"></i> Música';
+});
+
+// ── Auto confetti on load ──
+setTimeout(() => spawnConfetti(40), 800);
+</script>
+</body>
+</html>

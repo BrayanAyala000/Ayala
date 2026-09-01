@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Feliz Cumpleaños! - Fuego & Glamour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#ffd700;--fire-orange:#ff4500;--deep-red:#dc143c;--black:#000;--white:#fff}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(180deg,#0a0a0a 0%,#1a0a00 100%);
+  color:var(--white);
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* ── Fire Particles Container ── */
+#fire-particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+
+/* ── Film Strip Decorations ── */
+.film-strip{position:fixed;top:0;width:48px;height:100%;z-index:5;pointer-events:none}
+.film-strip.left{left:0;background:rgba(0,0,0,.85);border-right:2px solid #333}
+.film-strip.right{right:0;background:rgba(0,0,0,.85);border-left:2px solid #333}
+.film-strip .hole{
+  width:16px;height:12px;border-radius:3px;background:#222;border:1px solid #444;
+  position:absolute;left:50%;transform:translateX(-50%)
+}
+.film-strip .frame{
+  width:32px;height:24px;border:1px solid #555;border-radius:2px;
+  position:absolute;left:50%;transform:translateX(-50%);background:rgba(255,215,0,.05)
+}
+
+/* ── Main Container ── */
+.main-container{position:relative;z-index:10;max-width:900px;margin:0 auto;padding:40px 20px 120px}
+
+/* ── Spotlight Beams ── */
+.spotlight{
+  position:fixed;width:200px;height:200vh;
+  background:linear-gradient(180deg,rgba(255,215,0,.06) 0%,rgba(255,215,0,0) 100%);
+  transform-origin:top center;pointer-events:none;z-index:1
+}
+.spotlight.l{left:10%;top:-20px;animation:spotlightSway 6s ease-in-out infinite;transform:rotate(-15deg)}
+.spotlight.r{right:10%;top:-20px;animation:spotlightSway 6s ease-in-out infinite reverse;transform:rotate(15deg)}
+@keyframes spotlightSway{
+  0%,100%{transform:rotate(-15deg) scaleX(1)}
+  50%{transform:rotate(15deg) scaleX(1.3)}
+}
+
+/* ── Title ── */
+.title-section{text-align:center;margin-bottom:50px;padding-top:30px}
+.title-fire{
+  font-family:'Playfair Display',serif;font-size:clamp(2.2rem,6vw,4.5rem);font-weight:900;
+  color:var(--gold);position:relative;display:inline-block;
+  text-shadow:0 0 10px rgba(255,69,0,.8),0 0 30px rgba(255,69,0,.5),0 0 60px rgba(220,20,60,.3);
+  animation:titlePulse 2s ease-in-out infinite;
+}
+.title-fire::before,.title-fire::after{
+  content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%;
+  background:linear-gradient(0deg,transparent 30%,rgba(255,69,0,.4) 50%,rgba(255,215,0,.6) 70%,transparent 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:flameLick 1.5s ease-in-out infinite alternate;
+}
+.title-fire::after{animation-delay:.5s;opacity:.5}
+@keyframes flameLick{
+  0%{clip-path:polygon(0 100%,5% 80%,10% 100%,15% 70%,20% 100%,25% 60%,30% 100%,35% 75%,40% 100%,45% 65%,50% 100%,55% 80%,60% 100%,65% 70%,70% 100%,75% 60%,80% 100%,85% 75%,90% 100%,95% 80%,100% 100%)}
+  100%{clip-path:polygon(0 100%,5% 70%,10% 100%,15% 60%,20% 100%,25% 50%,30% 100%,35% 65%,40% 100%,45% 55%,50% 100%,55% 70%,60% 100%,65% 60%,70% 100%,75% 50%,80% 100%,85% 65%,90% 100%,95% 70%,100% 100%)}
+}
+@keyframes titlePulse{
+  0%,100%{text-shadow:0 0 10px rgba(255,69,0,.8),0 0 30px rgba(255,69,0,.5),0 0 60px rgba(220,20,60,.3)}
+  50%{text-shadow:0 0 20px rgba(255,69,0,1),0 0 50px rgba(255,69,0,.7),0 0 90px rgba(220,20,60,.5)}
+}
+.subtitle{
+  font-family:'Inter',sans-serif;font-size:clamp(1rem,2.5vw,1.4rem);font-weight:300;
+  color:rgba(255,215,0,.7);margin-top:12px;letter-spacing:4px;text-transform:uppercase
+}
+
+/* ── Hollywood Stars ── */
+.stars-row{display:flex;justify-content:center;gap:8px;margin:20px 0 30px}
+.star{
+  width:28px;height:28px;color:var(--gold);filter:drop-shadow(0 0 6px rgba(255,215,0,.6));
+  animation:starSpin 3s linear infinite
+}
+.star:nth-child(2){animation-delay:.3s}
+.star:nth-child(3){animation-delay:.6s}
+.star:nth-child(4){animation-delay:.9s}
+.star:nth-child(5){animation-delay:1.2s}
+@keyframes starSpin{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.2)}100%{transform:rotate(360deg) scale(1)}}
+
+/* ── Photo Frame ── */
+.photo-section{display:flex;justify-content:center;margin:40px 0;position:relative}
+.photo-wrapper{position:relative;width:220px;height:220px}
+.photo-frame{
+  width:220px;height:220px;border-radius:50%;padding:6px;
+  background:conic-gradient(var(--gold),#b8860b,var(--gold),#daa520,var(--gold),#b8860b,var(--gold));
+  box-shadow:0 0 30px rgba(255,215,0,.4),0 0 60px rgba(255,215,0,.2),inset 0 0 20px rgba(255,215,0,.1);
+  animation:frameGlow 3s ease-in-out infinite;
+  position:relative;z-index:2
+}
+.photo-frame::before{
+  content:'';position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(255,215,0,.3);
+  animation:frameSpin 20s linear infinite
+}
+.photo-frame::after{
+  content:'';position:absolute;inset:-18px;border-radius:50%;border:1px dashed rgba(255,215,0,.15);
+  animation:frameSpin 30s linear infinite reverse
+}
+@keyframes frameGlow{
+  0%,100%{box-shadow:0 0 30px rgba(255,215,0,.4),0 0 60px rgba(255,215,0,.2)}
+  50%{box-shadow:0 0 50px rgba(255,215,0,.6),0 0 90px rgba(255,215,0,.3)}
+}
+@keyframes frameSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.photo-inner{
+  width:100%;height:100%;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle,#1a0a00,#0a0a0a);
+  display:flex;align-items:center;justify-content:center
+}
+.photo-inner img{width:100%;height:100%;object-fit:cover}
+.photo-inner .placeholder{font-size:80px;filter:drop-shadow(0 0 15px rgba(255,215,0,.5))}
+
+/* ── Sparkles ── */
+.sparkle{
+  position:absolute;width:8px;height:8px;background:var(--gold);border-radius:50%;
+  pointer-events:none;z-index:3;animation:sparkleAnim 2s ease-in-out infinite
+}
+@keyframes sparkleAnim{
+  0%,100%{opacity:0;transform:scale(0) rotate(0deg)}
+  50%{opacity:1;transform:scale(1) rotate(180deg)}
+}
+
+/* ── Info Card ── */
+.info-card{
+  background:linear-gradient(135deg,rgba(255,215,0,.08),rgba(220,20,60,.05));
+  border:1px solid rgba(255,215,0,.2);border-radius:16px;padding:30px;margin:40px 0;
+  text-align:center;backdrop-filter:blur(10px);
+  box-shadow:0 8px 32px rgba(0,0,0,.4)
+}
+.info-card h2{
+  font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--gold);margin-bottom:16px
+}
+.info-line{
+  font-size:1.05rem;color:rgba(255,255,255,.85);margin:10px 0;
+  display:flex;align-items:center;justify-content:center;gap:10px
+}
+.info-line i{color:var(--fire-orange);width:20px}
+
+/* ── Red Carpet ── */
+.red-carpet-section{margin:60px 0 40px;text-align:center;position:relative}
+.red-carpet{
+  height:120px;margin:0 -20px;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,transparent 0%,rgba(139,0,0,.15) 20%,rgba(180,0,0,.3) 50%,rgba(139,0,0,.15) 80%,transparent 100%)
+}
+.red-carpet::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:3px;height:100%;background:linear-gradient(180deg,rgba(255,215,0,.5),rgba(255,215,0,0));
+  animation:carpetGlow 2s ease-in-out infinite
+}
+.red-carpet::after{
+  content:'';position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
+  width:200px;height:6px;border-radius:3px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  animation:carpetLine 3s ease-in-out infinite
+}
+@keyframes carpetGlow{0%,100%{opacity:.5;width:3px}50%{opacity:1;width:5px}}
+@keyframes carpetLine{0%,100%{width:150px;opacity:.5}50%{width:250px;opacity:1}}
+.red-carpet-label{
+  font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold);
+  letter-spacing:6px;text-transform:uppercase;margin-top:12px;opacity:.7
+}
+
+/* ── Cake ── */
+.cake-section{display:flex;justify-content:center;margin:50px 0;position:relative}
+.cake-container{position:relative;text-align:center}
+.cake-plate{
+  width:220px;height:16px;border-radius:50%;
+  background:linear-gradient(180deg,#8B7500,var(--gold),#8B7500);
+  margin:0 auto;box-shadow:0 4px 15px rgba(255,215,0,.3);position:relative;z-index:2
+}
+.cake-tier{
+  position:relative;margin:0 auto;
+  background:linear-gradient(180deg,var(--gold),#b8860b,#8B7500);
+  border-radius:8px 8px 0 0;
+  box-shadow:0 4px 20px rgba(255,215,0,.3),inset 0 -4px 10px rgba(0,0,0,.3)
+}
+.cake-tier.bottom{width:180px;height:50px}
+.cake-tier.top{width:130px;height:40px;bottom:0;position:relative}
+.cake-tier .deco{
+  position:absolute;width:100%;height:4px;bottom:8px;
+  background:repeating-linear-gradient(90deg,var(--deep-red) 0,var(--deep-red) 8px,transparent 8px,transparent 16px);
+  border-radius:2px
+}
+.cake-tier .sparkle-deco{
+  position:absolute;width:6px;height:6px;background:var(--white);border-radius:50%;
+  box-shadow:0 0 6px var(--white);animation:sparkleAnim 1.5s ease-in-out infinite
+}
+.candles-row{display:flex;justify-content:center;gap:18px;margin-bottom:-2px;position:relative;z-index:3}
+.candle{position:relative;text-align:center}
+.candle-body{
+  width:10px;height:35px;margin:0 auto;border-radius:2px 2px 0 0;
+  background:linear-gradient(90deg,var(--deep-red),#ff6b6b,var(--deep-red));
+  box-shadow:inset -2px 0 4px rgba(0,0,0,.3)
+}
+.candle-wick{width:2px;height:8px;background:#333;margin:0 auto;border-radius:1px}
+.flame-wrap{position:relative;width:20px;height:30px;margin:0 auto}
+.flame{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:12px;height:20px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+  background:radial-gradient(ellipse at 50% 80%,#fff 0%,#ffe066 20%,var(--fire-orange) 50%,var(--deep-red) 80%,transparent 100%);
+  animation:flameFlicker .3s ease-in-out infinite alternate;
+  filter:blur(.5px)
+}
+.flame::before{
+  content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);
+  width:8px;height:14px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+  background:radial-gradient(ellipse at 50% 80%,#fff,#ffe066 40%,var(--fire-orange) 100%);
+  animation:flameFlicker .2s ease-in-out infinite alternate-reverse
+}
+.flame::after{
+  content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:20px;height:20px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,165,0,.3),transparent 70%);
+  animation:flameGlow 1s ease-in-out infinite alternate
+}
+@keyframes flameFlicker{0%{transform:translateX(-50%) scaleY(1) scaleX(1) rotate(-2deg)}100%{transform:translateX(-50%) scaleY(1.1) scaleX(.9) rotate(2deg)}}
+@keyframes flameGlow{0%{opacity:.5;transform:translateX(-50%) scale(1)}100%{opacity:1;transform:translateX(-50%) scale(1.2)}}
+.blow-hint{
+  font-size:.85rem;color:rgba(255,215,0,.5);margin-top:12px;
+  animation:hintPulse 2s ease-in-out infinite
+}
+@keyframes hintPulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* ── Buttons ── */
+.buttons-section{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:40px 0}
+.btn{
+  font-family:'Inter',sans-serif;font-size:1rem;font-weight:600;padding:14px 32px;
+  border:none;border-radius:50px;cursor:pointer;transition:all .3s ease;
+  position:relative;overflow:hidden;display:flex;align-items:center;gap:8px
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--fire-orange),var(--deep-red));
+  color:var(--white);
+  box-shadow:0 4px 20px rgba(255,69,0,.4)
+}
+.btn-primary:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 6px 30px rgba(255,69,0,.6)}
+.btn-secondary{
+  background:linear-gradient(135deg,var(--gold),#b8860b);
+  color:var(--black);
+  box-shadow:0 4px 20px rgba(255,215,0,.3)
+}
+.btn-secondary:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 6px 30px rgba(255,215,0,.5)}
+.btn-outline{
+  background:transparent;color:var(--gold);border:2px solid var(--gold)
+}
+.btn-outline:hover{background:rgba(255,215,0,.1);transform:translateY(-2px)}
+
+/* ── Confetti Canvas ── */
+#confetti-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:100}
+
+/* ── Footer ── */
+.footer{
+  text-align:center;padding:40px 20px;margin-top:60px;
+  border-top:1px solid rgba(255,215,0,.15)
+}
+.footer p{font-size:.9rem;color:rgba(255,255,255,.5);margin-bottom:16px}
+.footer-links{display:flex;justify-content:center;gap:20px}
+.footer-links a{
+  display:flex;align-items:center;gap:6px;color:var(--gold);text-decoration:none;
+  font-size:.9rem;transition:all .3s;padding:8px 16px;border-radius:20px;
+  border:1px solid rgba(255,215,0,.2)
+}
+.footer-links a:hover{background:rgba(255,215,0,.1);border-color:var(--gold)}
+
+/* ── Responsive ── */
+@media(max-width:768px){
+  .film-strip{width:28px}
+  .film-strip .hole{width:10px;height:8px}
+  .film-strip .frame{width:20px;height:16px}
+  .main-container{padding:20px 40px 100px}
+  .photo-wrapper,.photo-frame{width:180px;height:180px}
+  .buttons-section{gap:10px}
+  .btn{padding:12px 24px;font-size:.9rem}
+  .cake-tier.bottom{width:140px;height:40px}
+  .cake-tier.top{width:100px;height:32px}
+}
+@media(max-width:480px){
+  .film-strip{width:20px}
+  .film-strip .hole{display:none}
+  .film-strip .frame{display:none}
+  .main-container{padding:15px 30px 80px}
+  .photo-wrapper,.photo-frame{width:150px;height:150px}
+  .photo-inner .placeholder{font-size:50px}
+  .buttons-section{flex-direction:column;align-items:center}
+  .btn{width:100%;max-width:260px;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- Spotlight Beams -->
+<div class="spotlight l"></div>
+<div class="spotlight r"></div>
+
+<!-- Film Strips -->
+<div class="film-strip left" id="filmLeft"></div>
+<div class="film-strip right" id="filmRight"></div>
+
+<!-- Fire Particles -->
+<div id="fire-particles"></div>
+
+<!-- Confetti Canvas -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Main Content -->
+<div class="main-container">
+
+  <!-- Title -->
+  <section class="title-section">
+    <h1 class="title-fire" data-text="¡Feliz Cumpleaños!">¡Feliz Cumpleaños!</h1>
+    <p class="subtitle">Hollywood Glamour &amp; Fire</p>
+    <div class="stars-row">
+      <i class="fa-solid fa-star star"></i>
+      <i class="fa-solid fa-star star"></i>
+      <i class="fa-solid fa-star star"></i>
+      <i class="fa-solid fa-star star"></i>
+      <i class="fa-solid fa-star star"></i>
+    </div>
+  </section>
+
+  <!-- Photo -->
+  <section class="photo-section">
+    <div class="photo-wrapper" id="photoWrapper">
+      <div class="photo-frame">
+        <div class="photo-inner" id="photoInner">
+          <span class="placeholder">🎬</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info Card -->
+  <section class="info-card">
+    <h2 id="nameDisplay"></h2>
+    <div class="info-line" id="ageLine" style="display:none">
+      <i class="fa-solid fa-cake-candles"></i>
+      <span id="ageDisplay"></span>
+    </div>
+    <div class="info-line" id="dateLine" style="display:none">
+      <i class="fa-regular fa-calendar"></i>
+      <span id="dateDisplay"></span>
+    </div>
+    <div class="info-line" id="placeLine" style="display:none">
+      <i class="fa-solid fa-location-dot"></i>
+      <span id="placeDisplay"></span>
+    </div>
+  </section>
+
+  <!-- Red Carpet -->
+  <section class="red-carpet-section">
+    <div class="red-carpet"></div>
+    <p class="red-carpet-label">Laalfombra Roja</p>
+  </section>
+
+  <!-- Cake -->
+  <section class="cake-section">
+    <div class="cake-container">
+      <div class="candles-row" id="candlesRow"></div>
+      <div class="cake-tier top" id="cakeTop">
+        <div class="deco"></div>
+      </div>
+      <div class="cake-tier bottom" id="cakeBottom">
+        <div class="deco"></div>
+      </div>
+      <div class="cake-plate"></div>
+      <p class="blow-hint" id="blowHint">sopla las velas...</p>
+    </div>
+  </section>
+
+  <!-- Buttons -->
+  <section class="buttons-section">
+    <button class="btn btn-primary" id="btnCelebrate" onclick="celebrate()">
+      <i class="fa-solid fa-party-horn"></i> ¡Celebrar!
+    </button>
+    <button class="btn btn-secondary" id="btnMusic" onclick="toggleMusic()">
+      <i class="fa-solid fa-music"></i> Música
+    </button>
+    <button class="btn btn-outline" onclick="resetPage()">
+      <i class="fa-solid fa-rotate-right"></i> Reiniciar
+    </button>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Made by Brayan Ayala</p>
+    <div class="footer-links">
+      <a href="https://wa.me/521" target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+      </a>
+      <a href="/" target="_blank" rel="noopener">
+        <i class="fa-solid fa-house"></i> Inicio
+      </a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+/* ── CONFIG ── */
+const CONFIG = {
+  nombre: 'Sofía',
+  foto: '',
+  edad: null,
+  fecha: '',
+  lugar: ''
+};
+
+/* ── Populate Info ── */
+(function initInfo() {
+  document.getElementById('nameDisplay').textContent = CONFIG.nombre;
+  if (CONFIG.edad !== null) {
+    document.getElementById('ageLine').style.display = 'flex';
+    document.getElementById('ageDisplay').textContent = CONFIG.edad + ' años';
+  }
+  if (CONFIG.fecha) {
+    document.getElementById('dateLine').style.display = 'flex';
+    document.getElementById('dateDisplay').textContent = CONFIG.fecha;
+  }
+  if (CONFIG.lugar) {
+    document.getElementById('placeLine').style.display = 'flex';
+    document.getElementById('placeDisplay').textContent = CONFIG.lugar;
+  }
+  if (CONFIG.foto) {
+    document.getElementById('photoInner').innerHTML =
+      '<img src="' + CONFIG.foto + '" alt="' + CONFIG.nombre + '">';
+  }
+})();
+
+/* ── Film Strips ── */
+(function buildFilmStrips() {
+  ['filmLeft', 'filmRight'].forEach(function(id) {
+    var strip = document.getElementById(id);
+    var count = Math.ceil(window.innerHeight / 40);
+    for (var i = 0; i < count; i++) {
+      var hole = document.createElement('div');
+      hole.className = 'hole';
+      hole.style.top = (i * 40 + 6) + 'px';
+      strip.appendChild(hole);
+      if (i % 3 === 0) {
+        var frame = document.createElement('div');
+        frame.className = 'frame';
+        frame.style.top = (i * 40 + 22) + 'px';
+        strip.appendChild(frame);
+      }
+    }
+  });
+})();
+
+/* ── Sparkles around photo ── */
+(function buildSparkles() {
+  var wrapper = document.getElementById('photoWrapper');
+  for (var i = 0; i < 12; i++) {
+    var sp = document.createElement('div');
+    sp.className = 'sparkle';
+    var angle = (i / 12) * Math.PI * 2;
+    var r = 130 + Math.random() * 20;
+    sp.style.left = (110 + Math.cos(angle) * r) + 'px';
+    sp.style.top = (110 + Math.sin(angle) * r) + 'px';
+    sp.style.animationDelay = (Math.random() * 2) + 's';
+    sp.style.width = (4 + Math.random() * 6) + 'px';
+    sp.style.height = sp.style.width;
+    wrapper.appendChild(sp);
+  }
+})();
+
+/* ── Cake Decorations ── */
+(function buildCakeDeco() {
+  var top = document.getElementById('cakeTop');
+  var bottom = document.getElementById('cakeBottom');
+  [top, bottom].forEach(function(tier) {
+    for (var i = 0; i < 5; i++) {
+      var d = document.createElement('div');
+      d.className = 'sparkle-deco';
+      d.style.left = (15 + Math.random() * 70) + '%';
+      d.style.top = (10 + Math.random() * 60) + '%';
+      d.style.animationDelay = (Math.random() * 2) + 's';
+      tier.appendChild(d);
+    }
+  });
+})();
+
+/* ── Candles ── */
+(function buildCandles() {
+  var row = document.getElementById('candlesRow');
+  for (var i = 0; i < 5; i++) {
+    var c = document.createElement('div');
+    c.className = 'candle';
+    c.innerHTML =
+      '<div class="flame-wrap"><div class="flame"></div></div>' +
+      '<div class="candle-wick"></div>' +
+      '<div class="candle-body"></div>';
+    row.appendChild(c);
+  }
+})();
+
+/* ── Fire Particles ── */
+(function buildFireParticles() {
+  var container = document.getElementById('fire-particles');
+  var colors = ['#ff4500', '#ff6600', '#ff8c00', '#ffd700', '#dc143c', '#ff3300'];
+  for (var i = 0; i < 60; i++) {
+    var p = document.createElement('div');
+    var size = 3 + Math.random() * 8;
+    var dur = 3 + Math.random() * 5;
+    var delay = Math.random() * 6;
+    var x = Math.random() * 100;
+    var color = colors[Math.floor(Math.random() * colors.length)];
+    p.style.cssText =
+      'position:absolute;bottom:-20px;left:' + x + '%;' +
+      'width:' + size + 'px;height:' + size + 'px;' +
+      'background:' + color + ';' +
+      'border-radius:50%;opacity:0;' +
+      'filter:blur(' + (Math.random() > 0.5 ? 1 : 0) + 'px);' +
+      'animation:fireRise ' + dur + 's ease-out ' + delay + 's infinite;' +
+      'box-shadow:0 0 ' + (size * 2) + 'px ' + color;
+    container.appendChild(p);
+  }
+  var style = document.createElement('style');
+  style.textContent =
+    '@keyframes fireRise{' +
+    '0%{transform:translateY(0) translateX(0) scale(1);opacity:0}' +
+    '10%{opacity:.8}' +
+    '50%{opacity:.6}' +
+    '100%{transform:translateY(-110vh) translateX(' + (Math.random() > 0.5 ? '' : '-') + '80px) scale(.2);opacity:0}' +
+    '}';
+  document.head.appendChild(style);
+})();
+
+/* ── Confetti System ── */
+var confettiActive = false;
+var confettiParticles = [];
+var confettiCanvas = document.getElementById('confetti-canvas');
+var ctx = confettiCanvas.getContext('2d');
+function resizeCanvas() {
+  confettiCanvas.width = window.innerWidth;
+  confettiCanvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function spawnConfetti() {
+  for (var i = 0; i < 80; i++) {
+    confettiParticles.push({
+      x: Math.random() * confettiCanvas.width,
+      y: -20 - Math.random() * 200,
+      w: 6 + Math.random() * 8,
+      h: 4 + Math.random() * 4,
+      vx: (Math.random() - 0.5) * 4,
+      vy: 2 + Math.random() * 4,
+      rot: Math.random() * 360,
+      rotV: (Math.random() - 0.5) * 10,
+      color: Math.random() > 0.5 ? '#ffd700' : '#dc143c',
+      life: 1
+    });
+  }
+}
+
+function animateConfetti() {
+  if (!confettiActive && confettiParticles.length === 0) return;
+  ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+  for (var i = confettiParticles.length - 1; i >= 0; i--) {
+    var p = confettiParticles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.05;
+    p.rot += p.rotV;
+    if (confettiActive && p.y > confettiCanvas.height + 50 && Math.random() > 0.97) {
+      p.y = -20;
+      p.x = Math.random() * confettiCanvas.width;
+    }
+    if (!confettiActive) p.life -= 0.005;
+    if (p.life <= 0) { confettiParticles.splice(i, 1); continue; }
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot * Math.PI / 180);
+    ctx.globalAlpha = p.life;
+    ctx.fillStyle = p.color;
+    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    ctx.restore();
+  }
+  requestAnimationFrame(animateConfetti);
+}
+
+/* ── Audio ── */
+var audioCtx = null;
+var musicPlaying = false;
+var musicOsc = [];
+function toggleMusic() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (musicPlaying) {
+    musicOsc.forEach(function(o) { try { o.stop(); } catch(e){} });
+    musicOsc = [];
+    musicPlaying = false;
+    document.getElementById('btnMusic').innerHTML = '<i class="fa-solid fa-music"></i> Música';
+    return;
+  }
+  musicPlaying = true;
+  document.getElementById('btnMusic').innerHTML = '<i class="fa-solid fa-stop"></i> Parar';
+  var notes = [523.25, 659.25, 783.99, 659.25, 523.25, 783.99, 659.25, 523.25, 392, 523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 523.25];
+  var t = audioCtx.currentTime;
+  notes.forEach(function(freq, idx) {
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, t + idx * 0.25);
+    gain.gain.linearRampToValueAtTime(0.15, t + idx * 0.25 + 0.05);
+    gain.gain.linearRampToValueAtTime(0, t + idx * 0.25 + 0.24);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(t + idx * 0.25);
+    osc.stop(t + idx * 0.25 + 0.3);
+    musicOsc.push(osc);
+  });
+  var loopDur = notes.length * 0.25;
+  musicLoopTimer = setTimeout(function() {
+    if (musicPlaying) toggleMusic(), toggleMusic();
+  }, loopDur * 1000 + 200);
+}
+var musicLoopTimer = null;
+
+/* ── Celebrate ── */
+function celebrate() {
+  if (confettiActive) return;
+  confettiActive = true;
+  spawnConfetti();
+  animateConfetti();
+  var btn = document.getElementById('btnCelebrate');
+  btn.style.transform = 'scale(1.2)';
+  btn.style.boxShadow = '0 0 40px rgba(255,69,0,.8)';
+  setTimeout(function() {
+    btn.style.transform = '';
+    btn.style.boxShadow = '';
+  }, 400);
+  setTimeout(function() { confettiActive = false; }, 5000);
+}
+
+/* ── Reset ── */
+function resetPage() {
+  confettiActive = false;
+  confettiParticles = [];
+  ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+  if (musicPlaying) toggleMusic();
+}
+</script>
+</body>
+</html>
